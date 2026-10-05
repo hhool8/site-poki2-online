@@ -596,6 +596,55 @@ function buildGamePlayMode(players, explicitPlayMode) {
   return 'SinglePlayer';
 }
 
+// Decode the small set of HTML entities that appear in content files.
+function decodeBasicEntities(str) {
+  return String(str || '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&rsquo;/g, '’')
+    .replace(/&lsquo;/g, '‘')
+    .replace(/&ldquo;/g, '“')
+    .replace(/&rdquo;/g, '”')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'");
+}
+
+// FAQPage structured data from the game content's "<h2>FAQ</h2><dl>…</dl>" block.
+// Improves semantic depth for indexing and keeps FAQ rich-result eligibility.
+function buildFaqSchema(content, canonical) {
+  if (!content) return null;
+  const dlMatch = content.match(/<h2[^>]*>\s*FAQ\s*<\/h2>\s*<dl[^>]*>([\s\S]*?)<\/dl>/i);
+  if (!dlMatch) return null;
+  const clean = (s) => decodeBasicEntities(
+    String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  ).replace(/^Q:\s*/i, '').replace(/^A:\s*/i, '');
+  const mainEntity = [];
+  const re = /<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/gi;
+  let m;
+  while ((m = re.exec(dlMatch[1]))) {
+    const q = clean(m[1]);
+    const a = clean(m[2]);
+    if (q && a) {
+      mainEntity.push({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      });
+    }
+  }
+  if (!mainEntity.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    mainEntity,
+  };
+}
+
 function fillGame(template, game, content, relatedLinks) {
   const canonical = `${site.domain}/fgame/${game.slug}`;
   const buildTs   = new Date().toISOString();
@@ -642,6 +691,8 @@ function fillGame(template, game, content, relatedLinks) {
       ],
     }
   ];
+  const faqSchema = buildFaqSchema(content, canonical);
+  if (faqSchema) schema.push(faqSchema);
 
   // FAQPage derived from the visible Q&As in the guide body — never written by
   // hand, so schema cannot drift from what a reader sees. Only guides that use
