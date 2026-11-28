@@ -1,0 +1,146 @@
+<figure class="article-hero">
+  <picture>
+  <source type="image/webp" srcset="/imgs/fgame/h/geometry-dash.e1e05d840b42.webp">
+  <img src="/imgs/fgame/h/geometry-dash.e1e05d840b42.png" alt="Geometry Dash — the game page measured in this article" width="800" height="800" loading="eager" style="max-width:800px;width:100%;height:auto;display:block;margin:0 auto">
+</picture>
+</figure>
+
+<p>Every article on this site about browser games eventually gets the same question from someone who runs their own site: how much does a single game page actually cost to serve? Not the whole portal — one page, one game, one visitor, cold cache. It is a reasonable question and the honest answer is that we did not know either until we sat down and measured it properly.</p>
+
+<p>So we did. Everything below comes from one live page on this site — <a href="/fgame/geometry-dash">Geometry Dash</a> — fetched repeatedly on 28 November 2026, parsed tag by tag, with each asset weighed separately. No synthetic benchmarks, no Lighthouse score, no lab conditions. Just what the server sends and what the browser is obliged to deal with before a player can press a key.</p>
+
+<p>Some of the numbers are good. At least one of them embarrassed us, and it is the reason this article exists rather than staying in a private notebook.</p>
+
+<h2>The Short Version</h2>
+
+<p>One game page on this site transfers about <strong>272 KB</strong> across <strong>6 requests</strong> before the game itself is playable. Of that, <strong>163,841 bytes — 60% — is a single third-party advertising script</strong>. The game that the visitor came for is an 11,240-byte document sitting in an iframe.</p>
+
+<p>Put another way: the ad script is <strong>14.6 times larger</strong> than the game it is attached to. If you are old enough to remember when "web page weight" meant a JPEG and some HTML, that ratio is the whole story of what happened to the open web in one line.</p>
+
+<h2>What the 50 KB Document Is Made Of</h2>
+
+<p>The HTML for the page is 50,242 bytes uncompressed. Over the wire it is 14,305 bytes, because Cloudflare serves it gzip-compressed and the edge cache answers with a hit. That compressed number is fine. The uncompressed breakdown is where it gets interesting:</p>
+
+<ul>
+  <li><strong>23,447 bytes of inline JavaScript</strong> — spread over 14 separate <code>&lt;script&gt;</code> blocks in the document. That is 47% of the file, sitting in the middle of the markup where it cannot be cached separately and has to be re-parsed on every single page view.</li>
+  <li><strong>3,992 bytes of inline CSS</strong> in a single <code>&lt;style&gt;</code> block.</li>
+  <li><strong>6 JSON-LD blocks</strong> — structured data for the game, the breadcrumb trail, the FAQ, the organisation and the software application. None of it renders, all of it has to be parsed.</li>
+  <li><strong>Roughly 22 KB of actual markup and prose</strong> — the part a human reads.</li>
+</ul>
+
+<p>That 14-inline-script figure is the one to look at twice. Each block was individually small and individually defensible: a search-suggestion handler, an ad-slot pusher, a consent wiring shim, a navigation toggle. Cumulatively they are nearly half the document, and unlike a cached <code>.js</code> file, none of them is ever fetched from cache — they arrive again with every navigation, on every page, forever.</p>
+
+<h2>Where the Other 190 KB Comes From</h2>
+
+<p>Four external assets are pulled in alongside the document, plus one that the platform appends. Measured individually, same conditions:</p>
+
+<ul>
+  <li><strong><code>adsbygoogle.js</code> — 163,841 bytes.</strong> The AdSense loader. By a wide margin the largest thing on the page.</li>
+  <li><strong><code>beacon.min.js</code> — 31,853 bytes.</strong> Cloudflare's own analytics beacon, marketing its own product here. It is <code>defer</code>red and pinned to the very end of the body, so it loads after everything else — but it still counts toward the total.</li>
+  <li><strong><code>style.css?v=5</code> — 26,396 bytes.</strong> The site stylesheet, cacheable and versioned.</li>
+  <li><strong><code>cookieconsent.3.3.0.umd.js</code> — 24,321 bytes.</strong> The consent library. Renders the banner that gates analytics.</li>
+  <li><strong>the game embed — 11,240 bytes.</strong> An HTML document from the game's own host, loaded inside an iframe.</li>
+</ul>
+
+<p>Five resource hints are declared in the head to make those connections cheaper: three <code>preconnect</code> directives (to the ad server, to the analytics host, and to the game embed host) and two <code>dns-prefetch</code> hints for Google's ad domains. The <code>preconnect</code> to the game host is the one that earns its place — it is the connection that decides whether the game appears late or very late.</p>
+
+<h2>The Order Problem: the Ad Beats the Game</h2>
+
+<p>Byte counts alone do not explain why a page feels slow. Order does. In a single cold pass over the same page, the requests landed like this:</p>
+
+<ul>
+  <li><code>style.css</code> — 742 ms</li>
+  <li><code>cookieconsent</code> — 1,022 ms</li>
+  <li><code>adsbygoogle.js</code> — 1,618 ms</li>
+  <li>the game embed — 3,073 ms</li>
+</ul>
+
+<p>The 164 KB advertising script finished loading roughly <strong>1.4 seconds before</strong> the 11 KB game document. That is a single sample on a single day and the two hosts are on different networks, so treat the gap as directional rather than exact. But the direction is the point: the heaviest third-party script on the page is not the product, and it is not the thing the visitor is waiting for. It is simply the thing that got requested first, because its <code>&lt;script&gt;</code> tag sits at 17% of the document, ahead of the iframe at 35%.</p>
+
+<p>This is usually described as "ads slow down your site," which is true but unhelpful. The more precise statement is that <strong>an async script in the head of the document competes for bandwidth and connection slots with the content iframe, and wins</strong>, because the browser discovers it earlier.</p>
+
+<h2>Why the Game Is in an Iframe, and Why It Is Lazy</h2>
+
+<p>The game itself is not part of this document. It is a separate HTML file hosted elsewhere, embedded with a single tag: <code>id="game-iframe"</code>, <code>loading="lazy"</code>, <code>width="100%"</code>, <code>height="560"</code>, <code>allowfullscreen</code>, and <code>referrerpolicy="no-referrer"</code>.</p>
+
+<p>Two of those attributes are doing real work. <code>loading="lazy"</code> means the browser will not fetch the embed until the iframe is near the viewport, which protects visitors who land on the page and scroll away — they never pay for the game at all. And <code>referrerpolicy="no-referrer"</code> stops the page URL being forwarded to the game host, which keeps the outbound request clean. The <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe" rel="noopener noreferrer">MDN reference on the <code>iframe</code> element</a> documents both behaviours if you want the authoritative version.</p>
+
+<blockquote cite="https://web.dev/articles/iframe-lazy-loading" style="border-left:4px solid var(--primary);margin:1.5rem 0;padding:.75rem 1.25rem;background:rgba(99,102,241,.07);border-radius:0 8px 8px 0;font-style:italic;color:var(--text-muted)">
+  <p style="margin:0">"Lazy loading iframes is a way to defer loading offscreen iframes until users scroll near them&hellip; you can specify <code>loading='lazy'</code> on iframes that are hidden or offscreen."</p>
+  <footer style="margin-top:.5rem;font-size:.85rem">&mdash; <cite><a href="https://web.dev/articles/iframe-lazy-loading" rel="noopener noreferrer">web.dev, &laquo;It's time to lazy-load offscreen iframes&raquo;</a></cite>, which is the pattern this site uses for every game embed.</footer>
+</blockquote>
+
+<p>The iframe approach itself is a trade, not a purity claim. It costs an extra document, an extra connection and an extra render tree. It buys isolation: a third-party game cannot touch this page's DOM, cannot read its storage, cannot inject anything into it. For a portal embedding ninety-odd games from external hosts, that isolation is not optional.</p>
+
+<h2>What We Deleted, and What It Bought</h2>
+
+<p>The best change to this page in the last year is one that most visitors will never notice, because its whole purpose is to make a request not happen.</p>
+
+<p>Analytics used to load unconditionally. Now the <code>gtag.js</code> download lives inside a function called <code>poki2InitAnalytics()</code>, which is only called after a visitor actively consents to analytics. The consent decision gates <strong>both</strong> the configuration call and the script download — so a visitor who ignores the banner, or declines, never fetches a Google Tag Manager container at all. That removes roughly <strong>350 KB</strong> of JavaScript from the main thread for every non-consenting visit.</p>
+
+<p>The mechanism is worth copying if you run a site with a consent banner. The data layer is created first and events queue into it harmlessly; the script tag is only appended when consent arrives; and a <code>window.__poki2GaConfigured</code> flag makes the function idempotent so a double-click on "Accept" cannot inject the tag twice. Consent Mode v2 defaults are declared inline during parsing — <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code> and <code>ad_personalization</code> all start denied, with a 500 ms update window.</p>
+
+<p>The guarantee is structural rather than best-effort: because the script tag is never appended until consent arrives, there is no request to defer and nothing to cancel. <strong>Without consent, no request to the analytics host is made at all</strong> — not a deferred one, not a 1-pixel one.</p>
+
+<h2>The Asymmetry We Have Not Fixed</h2>
+
+<p>Here is the part that embarrassed us.</p>
+
+<p>Consent gates the analytics <em>download</em>. It does not gate the ad <em>download</em>. The AdSense loader — that 163,841-byte file — is a plain <code>async</code> script in the document head, and it is fetched unconditionally, before any consent decision exists. What consent gates is <em>storage</em>: the Consent Mode defaults keep <code>ad_storage</code> and <code>ad_personalization</code> denied, so no advertising cookies are written and no personalisation happens. That is compliant, and it is how the vast majority of ad-supported sites operate.</p>
+
+<p>It is also, from a performance point of view, backwards. We removed a 350 KB analytics script that only a minority of visitors want, and left a 164 KB advertising script that most visitors did not ask for, loading for all of them. The reason is not technical — deferring an ad script until consent is roughly a ten-line change. The reason is that ad revenue depends on the ad request happening, and a site that serves ads only to consenting visitors serves far fewer ads.</p>
+
+<p>Writing that down is the point of measuring. A page-weight audit that only counts bytes will happily report a page as "optimised" while the largest asset on it is one the audit is not allowed to question.</p>
+
+<h2>The 26-URL Sitemap Is a Decision, Not a Bug</h2>
+
+<p>Anyone who runs this domain through a site audit tool will notice something that looks like a fault: the site has well over a hundred URLs that return 200, and the sitemap lists <strong>26</strong>. That is deliberate, and the reasoning belongs in the same article because it is the same discipline — deciding what actually deserves to be sent.</p>
+
+<p>In November 2026 this domain had 1 indexed URL out of 1,415 known. A 200-URL sitemap on a young domain reads to a search engine as a thin-content application, and the crawler responds accordingly: it crawls, it declines, it moves on. So the sitemap was cut to the pages the site is prepared to stand behind — the game hub, the genre pages, nine articles, and six game guides that exist nowhere else on the network.</p>
+
+<p>The rest of the site did not disappear. Every unlisted page still returns 200, is still linked from navigation and from other pages, and is still fully crawlable. It is simply no longer advertised as a priority. The change is reversible by deleting entries from a single JSON file and rebuilding.</p>
+
+<p>Whether it works is not yet known, and this article will not pretend otherwise. What can be said is that "submit everything and hope" was measurably not working, and the sitemap is now an editorial statement rather than a file listing. That distinction matters more than the URL count.</p>
+
+<h2>How to Measure Your Own Game Page in Ten Minutes</h2>
+
+<p>None of the above required special tooling. If you want the same numbers for your own site, this is the whole method:</p>
+
+<ul>
+  <li><strong>Fetch the document and count it.</strong> <code>curl -s --compressed https://yoursite/game/example | wc -c</code> gives the uncompressed size. Compare it to the same request without <code>--compressed</code> to see what compression is buying you.</li>
+  <li><strong>Count the inline scripts, not just the external ones.</strong> Extract every <code>&lt;script&gt;</code> block that has no <code>src</code> attribute and add up its length. This is the number almost every audit tool omits, and on this page it is 47% of the document.</li>
+  <li><strong>Weigh each external asset separately.</strong> Request the stylesheet, the consent library, each ad script and the embed URL on their own and record bytes and milliseconds. You cannot rank what you have not measured individually.</li>
+  <li><strong>Note the order things arrive.</strong> Byte counts say nothing about sequence, and sequence is what a player experiences. The ad script here finished 1.4 seconds before the game did.</li>
+  <li><strong>Sample repeatedly and report the spread, not one number.</strong> Server response time on the same page varied between 670 ms and 2,645 ms across six interleaved requests. A single measurement is an anecdote; a median with a range is a fact you can act on.</li>
+</ul>
+
+<p>For context on what the targets should be, Google's <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" rel="noopener noreferrer">Core Web Vitals documentation</a> and the <a href="https://web.dev/articles/optimize-lcp" rel="noopener noreferrer">LCP optimisation guidance on web.dev</a> are the two references worth reading before you decide which number to attack first. Neither of them will tell you that your largest asset is an ad script — that part you have to measure yourself.</p>
+
+<h2>What This Means If You Run a Game Portal</h2>
+
+<p>Three conclusions we would give to anyone building the same kind of site:</p>
+
+<ul>
+  <li><strong>The document is not the page.</strong> Ours is 14 KB over the wire and 272 KB in practice. Optimising the HTML while leaving third-party scripts untouched optimises the smallest part of the problem.</li>
+  <li><strong>Inline scripts are a debt with no cache.</strong> Fourteen small blocks felt harmless when each was written. Together they are half the document and they are re-downloaded on every navigation. Moving them into one versioned file would be a mechanical change with a measurable payoff — and it is on our list.</li>
+  <li><strong>Be honest about which assets you are not willing to defer.</strong> Consent-gating analytics was easy because analytics is optional. The ad script is the one that actually costs the visitor, and it is the one still loading unconditionally. Any page-weight claim that skips that sentence is marketing.</li>
+</ul>
+
+<p>If you want to see the pattern in practice rather than read about it, the <a href="/fgame/">game hub</a> lists every title on the site, and each page carries the same structure described here: a lazy iframe, five resource hints, and a document that is roughly half inline script. The <a href="/blog/geometry-dash-complete-guide">Geometry Dash guide</a> is the game-level counterpart to this page — what the game does, rather than what it costs to deliver.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>How big is a typical browser game page?</h3>
+<p>On this site, one game page is 50,242 bytes of HTML uncompressed (14,305 bytes compressed) plus five external assets, for roughly 272 KB and 6 requests before the game is playable. The largest single asset is the 163,841-byte AdSense loader, not the game.</p>
+
+<h3>Why is the game loaded in an iframe instead of directly on the page?</h3>
+<p>Isolation. The games are hosted by third parties, and an iframe prevents them from touching this page's DOM or storage. The cost is an extra document and connection; the iframe is marked <code>loading="lazy"</code> so visitors who scroll past never fetch it.</p>
+
+<h3>Does the consent banner block Google Analytics?</h3>
+<p>Yes, fully. The <code>gtag.js</code> download happens only after a visitor accepts analytics, so a non-consenting visit makes no request to the analytics host at all — roughly 350 KB of JavaScript avoided. Consent Mode v2 defaults keep storage denied until then.</p>
+
+<h3>Does the consent banner block ads too?</h3>
+<p>Only partly. The AdSense loader downloads regardless of consent, while Consent Mode keeps <code>ad_storage</code> and <code>ad_personalization</code> denied so no advertising cookies are written. The bytes are paid by every visitor; the personalisation is not.</p>
+
+<h3>Why does the sitemap only list 26 URLs?</h3>
+<p>Because the domain had 1 indexed URL out of 1,415 known, and advertising every page that returns 200 was not helping. Unlisted pages stay live, stay linked and stay crawlable — they are simply no longer submitted as priorities. The list is controlled by one JSON file and is reversible.</p>

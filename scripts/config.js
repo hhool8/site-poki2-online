@@ -376,6 +376,15 @@ const pages = [
 //     posts that have never been revised after publication.
 const blogPosts = [
   {
+    slug:       'browser-game-page-weight',
+    title:      'What a Browser Game Page Really Weighs',
+    description:'We measured one game page tag by tag: 272 KB, 6 requests, and a single ad script 14.6x larger than the game itself. Here are the numbers, including the one we have not fixed.',
+    date:       'November 28, 2026',
+    isoDate:    '2026-11-28',
+    category:   'Guides',
+    readTime:   '11 min read',
+  },
+  {
     slug:       'games-like-cookie-clicker',
     title:      'Games Like Cookie Clicker: 5 Free Idle Games to Play Next',
     description:'Five free browser games that scratch the same itch as Cookie Clicker — one sci-fi clicker, one meme pick, one idle tycoon and one idle tower defense. No download, no account.',
