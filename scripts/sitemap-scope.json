@@ -17,8 +17,11 @@
     "unblocked-games-guide",
     "games-like-cookie-clicker",
     "best-puzzle-browser-games",
-    "best-idle-clicker-browser-games"
+    "best-idle-clicker-browser-games",
+    "browser-game-page-weight"
   ],
+
+  "_blogWhy": "2026-11-28 — browser-game-page-weight added. It is the first post on the site carrying first-party measurements (document bytes, per-asset transfer sizes, request ordering, TTFB sampled across three page types) rather than restating other people's rankings, so it is the one URL here that cannot exist anywhere else. It also documents an unfixed cost on our own game template, which is the kind of page editors and crawlers both treat as substantive. Every other blog post stays out: they are 1,415-2,259-word recommendation pieces competing with 200-word card descriptions already on the site.",
 
   "games": [
     "basket-random",
