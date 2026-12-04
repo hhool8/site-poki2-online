@@ -6,14 +6,16 @@
   "scripts": {
     "gen-og": "node scripts/gen-og-image.js",
     "gen-favicons": "node scripts/gen-favicons.js",
-    "build": "node scripts/gen-lastmod.js && node scripts/gen-favicons.js && node scripts/gen-og-image.js && node scripts/gen-game-og-images.js && node scripts/build.js",
+    "build": "node scripts/gen-lastmod.js && node scripts/gen-favicons.js && node scripts/gen-og-image.js && node scripts/gen-game-og-images.js && node scripts/build.js && npm run check:lastmod:gate --silent",
     "clean": "rm -rf dist",
     "deploy": "node scripts/deploy.js",
     "release": "npm run build && npm run deploy",
     "indexnow": "node scripts/indexnow.js",
     "indexnow:dry": "node scripts/indexnow.js --dry-run",
     "bing": "node scripts/bing-status.js",
-    "lastmod": "node scripts/gen-lastmod.js"
+    "lastmod": "node scripts/gen-lastmod.js",
+    "check:lastmod": "node scripts/check-sitemap-lastmod.js",
+    "check:lastmod:gate": "node scripts/check-sitemap-lastmod.js; rc=$?; if [ $rc -eq 3 ]; then echo 'lastmod check skipped (shallow clone)'; exit 0; fi; exit $rc"
   },
   "devDependencies": {
     "sharp": "^0.34.5",

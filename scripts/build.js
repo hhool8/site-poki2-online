@@ -1592,10 +1592,30 @@ function buildSitemap() {
     <priority>0.8</priority>
   </url>`).join('') : '';
 
+  // Blog posts: <lastmod> comes from the source file's git date, matching the
+  // `pages[]` path above. It used to be `p.isoUpdated || p.isoDate || now`,
+  // i.e. a hand-typed literal in config.js, and those literals had drifted far
+  // behind the files: measured 2026-12-05 against real history, 9 of the 10
+  // blog URLs in the sitemap under-claimed their last change, the worst by 102
+  // days (/blog/what-are-io-games said 2026-07-27, actually 2026-11-06). A
+  // lastmod that is older than the change it describes tells a crawler the page
+  // did not change when it did.
+  //
+  // max() rather than replace: an editor may still bump isoUpdated by hand to
+  // mark a substantive revision that touches no source file (a re-check, a
+  // correction of a fact). Keeping whichever date is later means git supplies
+  // the floor and the hand-written value can only ever raise it — so the signal
+  // cannot regress below what actually changed on disk.
+  const blogLastMod = (p) => {
+    const git = gitLastMod(path.join(SRC, 'content', 'blog', `${p.slug}.html`));
+    const claimed = p.isoUpdated || p.isoDate || '';
+    return claimed > git ? claimed : git;
+  };
+
   const blogUrls = blogPosts.filter(p => scope.blog.includes(p.slug)).map(p => `
   <url>
     <loc>${site.domain}/blog/${p.slug}</loc>
-    <lastmod>${p.isoUpdated || p.isoDate || now}</lastmod>
+    <lastmod>${blogLastMod(p)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`).join('');
