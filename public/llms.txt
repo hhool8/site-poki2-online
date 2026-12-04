@@ -30,10 +30,10 @@
 - [Basketball Stars](https://poki2.online/fgame/basketball-stars): 1v1 street basketball with trick shots.
 - [Retro Bowl](https://poki2.online/fgame/retro-bowl): Retro-style American football management game.
 
-## The Poki2 Network (Specialized Sites)
-- [Poki2 Play](https://play.poki2.online/): 200+ hand-picked HTML5 games across every genre.
+## The Poki2 Network (Page Hosts)
 - [Poki2 Games Hub](https://poki2.online/fgame/): In-depth guides, how-to-play walkthroughs, and strategy tips for every game.
-- [2048 Collection](https://2048.poki2.online/): Dedicated portal for 2048 and its variants.
+- [Poki2 Play](https://play.poki2.online/): 200+ hand-picked HTML5 games across every genre.
+- [AZ Games](https://azgames.poki2.online/): A–Z directory of 300+ browser games.
 
 ## Key Guides & Articles
 - [The 15 Best Free Browser Games of 2026](https://poki2.online/blog/best-browser-games-2026): Editor-picked top 15 free browser games.

@@ -374,17 +374,18 @@ google.com, pub-6199549323873133, DIRECT, f08c47fec0942fa0
 
 | Site | URL | Status | Games |
 |------|-----|--------|-------|
+| Poki2 (apex) | [poki2.online](https://poki2.online/) | Live | Editorial hub |
 | Poki2 Play | [play.poki2.online](https://play.poki2.online/) | Live | 200+ |
 | AZ Games | [azgames.poki2.online](https://azgames.poki2.online/) | Live | 300+ |
-| Unblocked Games | [ubg66.poki2.online](https://ubg66.poki2.online/) | Live | 474+ |
-| Kids Games | `kids.poki2.online` | Coming soon | 100+ |
-| Racing Hub | — | Coming soon | 80+ |
-| Puzzle World | — | Coming soon | 120+ |
-| IO Arena | `io.poki2.online` | Coming soon | 60+ |
-| Stickman Zone | — | Coming soon | 50+ |
-
-The live/planned split is data in `scripts/config.js` (`network` array), not a
-hand-maintained list.
+The three hosts above are the only public **page** hosts; the list is data in
+`scripts/config.js` (`network` array), not a hand-maintained list. Asset origins
+(letter hosts, `1/2/9/2048/ubg66/mobileapp/snakebird`) are used by play and are
+not public sites. The `gamepix`, `geometrylite` and `unblocked-games-g-plus` page
+hosts were retired on 2026-12-03 — rollback values are in
+`07-measure/ops-state.json` → `downline_2026_12_03`. Five never-launched
+"coming soon" portals were dropped from the network list at the same time.
+`config.js` carries a require-time assertion that fails the build if any retired
+or asset host is ever listed as `live` again.
 
 ---
 

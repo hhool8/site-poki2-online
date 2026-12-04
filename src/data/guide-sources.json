@@ -1,0 +1,83 @@
+{
+  "schema": "poki2.guide-sources/v1",
+  "note": "Verbatim evidence read back on 2026-12-03 via full-page fetch, NOT search-result snippets. A claim may only cite a quote id that exists here; the compiler refuses any source id absent from this file. Site-observable facts (game:observed) cite a real file anchor and the compiler re-reads that file to confirm the anchor string is present.",
+  "verified_on": "2026-12-03",
+  "sources": [
+    {
+      "id": "gdnet",
+      "dataSource": "thirdparty:http://www.geometrydash.net/",
+      "url": "http://www.geometrydash.net/",
+      "title": "Play Geometry Dash Online — Jump to the Beat",
+      "fetched_on": "2026-12-03",
+      "quotes": [
+        { "id": "gdnet-1", "text": "Geometry Dash is a fast-paced platformer where your cube runs automatically and you tap to jump through traps, spikes, and portals—timed to energetic music." },
+        { "id": "gdnet-2", "text": "Tap / Click / Space to jump; hold for longer jump arcs (varies by form)." },
+        { "id": "gdnet-3", "text": "Hit jump pads and orbs on beat to clear big gaps and spike fields." },
+        { "id": "gdnet-4", "text": "Portals change your form (cube, ship, ball, UFO, wave) and physics—adapt instantly." },
+        { "id": "gdnet-5", "text": "Practice Mode: Place checkpoints to learn tricky sections safely." },
+        { "id": "gdnet-6", "text": "Sound On: The beat often signals jumps and orb timings." },
+        { "id": "gdnet-7", "text": "Low Latency: Close background tabs and use fullscreen for smoother inputs." },
+        { "id": "gdnet-8", "text": "Micro-Adjust: In ship/wave, tiny taps control altitude—avoid overcorrecting." },
+        { "id": "gdnet-9", "text": "You can play this embedded browser version for free." },
+        { "id": "gdnet-10", "text": "No download required to play the embedded version here." }
+      ]
+    },
+    {
+      "id": "gdgg",
+      "dataSource": "thirdparty:https://geometrydash.gg/fr",
+      "url": "https://geometrydash.gg/fr",
+      "title": "Geometry Dash GG — Commandes / Formes et portails / Conseils",
+      "fetched_on": "2026-12-03",
+      "note": "French-language shell, but the form/controls passages quoted below are English verbatim. Do not translate and pass off as a quote.",
+      "quotes": [
+        { "id": "gdgg-1", "text": "SPACE↑CLICK Sauter / Voler / Inverser" },
+        { "id": "gdgg-2", "text": "Z Point de contrôle (Z)" },
+        { "id": "gdgg-3", "text": "Fixed-height jumping. Jump late over single ground spikes, and early over multi-spike pits." },
+        { "id": "gdgg-4", "text": "Continuous thrust while holding jump. Tap in micro-bursts to maintain smooth altitude through tight caverns." },
+        { "id": "gdgg-5", "text": "Inverts gravity on surface contact. Time your taps upon landing to switch instantly between floor and ceiling." },
+        { "id": "gdgg-6", "text": "Sharp 45-degree diagonal flight. Hold to ascend diagonally and release to dive through razor-sharp tunnels." },
+        { "id": "gdgg-7", "text": "An unofficial Unity remake that runs in your browser: 15 levels from Stereo Madness to Electrodynamix, with practice mode and progress saved in this browser." },
+        { "id": "gdgg-8", "text": "Ne double-cliquez pas sur les tremplins" },
+        { "id": "gdgg-9", "text": "Les plateformes jaunes et roses propulsent automatiquement votre cube. Cliquer dessus risque de vous faire heurter le plafond." },
+        { "id": "gdgg-10", "text": "Maintenir la touche enfoncée propulse le vaisseau trop vite. Donnez de petites impulsions régulières pour garder l'altitude." },
+        { "id": "gdgg-11", "text": "Appuyez sur Z pour placer des points de contrôle avant les passages complexes pour aiguiser votre mémoire musculaire." }
+      ]
+    },
+    {
+      "id": "gd22",
+      "dataSource": "thirdparty:https://geometrydash22.com/",
+      "url": "https://geometrydash22.com/",
+      "title": "Geometry Dash - Play Free Online",
+      "fetched_on": "2026-12-03",
+      "note": "IMPORTANT: the fetched body brands itself 'Geometry-Dashpc.io', not geometrydash22.com. The URL and the page's self-description disagree; both are recorded as-is. The /geometry-arrow page returned the same body, so it is NOT counted as an independent source.",
+      "quotes": [
+        { "id": "gd22-1", "text": "Geometry Dash is a rhythm-based action platformer where every jump, flight, and gravity flip locks directly onto an electronic soundtrack." },
+        { "id": "gd22-2", "text": "The rules are unforgiving but fair: read the beat, clear the spikes, or restart from 0%." },
+        { "id": "gd22-3", "text": "Every stage runs on single-button input - press to jump or thrust, release to drop - yet passing through colored gates and triggers constantly rewrites gravity, speed, and momentum." },
+        { "id": "gd22-4", "text": "Stages across the community are ranked by difficulty faces and Star values - starting from Auto (1 Star), Easy (2 Stars), Normal (3 Stars), Hard (4-5 Stars), Harder (6-7 Stars), and Insane (8-9 Stars) up to the brutal Demon (10 Stars) tier, which splits further into Easy, Medium, Hard, Insane, and Extreme Demons." },
+        { "id": "gd22-5", "text": "Speed Portals shift velocity from 0.5x slow-motion up to 4x speed blurs; Mini Portals shrink your icon and tighten jump arcs; Mirror Portals flip the screen horizontally so obstacles approach from the left; and Dual Portals split your icon into two simultaneous characters controlled by the exact same button press." },
+        { "id": "gd22-6", "text": "Triangle spike hitboxes are slightly narrower than their visual tips - meaning grazing the very point of a spike often lets you survive, while solid blocks and sawblades punish any contact immediately." },
+        { "id": "gd22-7", "text": "Wireless Bluetooth headphones often introduce 100ms–200ms of audio lag, pushing drumbeats slightly behind visual spikes. Playing with wired headphones or desktop speakers keeps your inputs locked directly to the soundtrack." },
+        { "id": "gd22-8", "text": "In Practice Mode, press Z to drop a manual green checkpoint right before a tough portal transition and X to delete a bad save rather than grinding from 0% repeatedly." },
+        { "id": "gd22-9", "text": "Ground Jump Pads bounce your icon automatically the moment you roll over them, whereas Floating Orbs only trigger if you click while overlapping their mid-air hitbox" },
+        { "id": "gd22-10", "text": "Geometry Dash Meltdown 3 standalone levels: The Seven Seas, Viking Arena, Airborne Robots" },
+        { "id": "gd22-11", "text": "Geometry Dash World 10 bite-sized levels split across Dashlands & Toxic Factory" },
+        { "id": "gd22-12", "text": "Geometry Dash SubZero 3 winter levels: Press Start, Nock Em, Power Trip" }
+      ],
+      "quote_note": "gd22-10/11/12 are rows of the editions comparison table; they describe different editions of the series, NOT the build embedded on poki2.online. Any claim citing them must say so."
+    },
+    {
+      "id": "site",
+      "dataSource": "game:observed@poki2.online/fgame/geometry-dash",
+      "url": "https://poki2.online/fgame/geometry-dash",
+      "title": "Poki2 apex game page (our own rendered template)",
+      "fetched_on": "2026-12-03",
+      "note": "First-party, directly observable in our own source. Every anchor is re-read from disk by the compiler; a stale anchor fails the build.",
+      "anchors": [
+        { "id": "site-1", "file": "src/templates/game.html", "contains": "id=\"tb-fav\"", "claim": "a heart / favorite button exists on the game page" },
+        { "id": "site-2", "file": "src/templates/game.html", "contains": "localStorage.getItem('fav_' + slug)", "claim": "favorites are read from this browser's localStorage, keyed per game" },
+        { "id": "site-3", "file": "scripts/config.js", "contains": "https://azgames.io/geometry-dash.embed", "claim": "the playable game is embedded in the page, no download step" }
+      ]
+    }
+  ]
+}

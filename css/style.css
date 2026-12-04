@@ -164,6 +164,10 @@ ul { list-style: none; }
 .nav-search-input {
   width: 100%;
   min-width: 0;
+  /* 121x18 measured at 390px on 2026-12-04: the field itself was 18px tall
+     inside a 32px-tall form, so the tappable area of a text input was smaller
+     than the button beside it. Fill the form instead of hugging the text. */
+  height: 32px;
   background: transparent;
   border: 0;
   outline: none;
@@ -264,9 +268,16 @@ ul { list-style: none; }
   font-weight: 700;
 }
 
+.mobile-theme-item { display: none; }
 .nav-toggle {
   display: none; background: none; border: none; cursor: pointer;
   padding: 0.25rem; margin-left: auto; flex-direction: column; gap: 5px;
+  /* Homepage passed this button a 40x40 box in its own inline block, so the
+     other page types shipped a 32x24 target — the same control, two sizes,
+     decided by which template rendered it. One rule here covers every page;
+     the inline copy is now redundant and must not re-declare the size. */
+  width: 40px; height: 40px; align-items: center; justify-content: center;
+  border-radius: 10px; flex: 0 0 auto;
 }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: transform var(--transition), opacity var(--transition); }
 .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -755,3 +766,108 @@ kbd { background: var(--surface-2, #2a2040); border: 1px solid var(--border); bo
 }
 .az-link { color: var(--primary, #a78bfa); font-size: .92rem; font-weight: 600; text-decoration: none; padding: .25rem .4rem; border-radius: 6px; }
 .az-link:hover { text-decoration: underline; color: #c4b5fd; }
+
+/* Day theme — homepage + shared controls (home UI contract 2026-12-03) */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --primary:#0e7490;--primary-dark:#0891b2;--primary-glow:rgba(8,145,178,.28);
+  --accent:#7c3aed;--accent-dark:#6d28d9;--accent-glow:rgba(124,58,237,.22);
+  --bg:#f5f7fb;--bg-card:#ffffff;--bg-card-alt:#f0f4fa;--surface:#ffffff;
+  --text:#111827;--text-muted:#475569;--border:rgba(15,23,42,.10);--border-glow:rgba(8,145,178,.38);
+  --shadow:0 12px 32px rgba(15,23,42,.10);--shadow-lg:0 20px 60px rgba(15,23,42,.16);
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#f5f7fb,#eef3fa)}
+:root[data-theme="light"] .site-nav{background:rgba(255,255,255,.92);border-bottom-color:rgba(15,23,42,.10)}
+:root[data-theme="light"] .site-nav::before{background:rgba(255,255,255,.92)}
+:root[data-theme="light"] .site-nav .logo{background:linear-gradient(135deg,#0e7490,#7c3aed);-webkit-background-clip:text;background-clip:text}
+:root[data-theme="light"] .nav-links a{color:#475569}
+:root[data-theme="light"] .nav-links a:hover,:root[data-theme="light"] .nav-links a[aria-current]{background:rgba(8,145,178,.10);color:#0e7490}
+:root[data-theme="light"] .nav-dropdown{background:#fff;border-color:rgba(15,23,42,.10)}
+:root[data-theme="light"] .nav-dropdown li a{color:#111827}
+:root[data-theme="light"] .nav-dropdown li a:hover{background:#f0f4fa;color:#0e7490}
+:root[data-theme="light"] .nav-search-form{background:#f5f7fb;border-color:rgba(15,23,42,.12)}
+:root[data-theme="light"] .nav-search-input{color:#111827}
+:root[data-theme="light"] .nav-search-btn{color:#475569}
+:root[data-theme="light"] .nav-search-dropdown{background:#fff;border-color:rgba(15,23,42,.10)}
+:root[data-theme="light"] .nsd-label{color:#111827}
+:root[data-theme="light"] .nsd-item:hover,:root[data-theme="light"] .nsd-more:hover{background:#f0f4fa}
+:root[data-theme="light"] .hero{background:linear-gradient(135deg,#f5f7fb 0%,#eaf4ff 50%,#f3edff 100%);color:#111827}
+:root[data-theme="light"] .hero h1{background:linear-gradient(135deg,#111827 20%,#0e7490 60%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text}
+:root[data-theme="light"] .hero-badge{background:rgba(8,145,178,.10);border-color:rgba(8,145,178,.25)}
+:root[data-theme="light"] .section-title,:root[data-theme="light"] .site-card-name,:root[data-theme="light"] .featured-card-label,:root[data-theme="light"] .blog-card-title,:root[data-theme="light"] .footer-col-heading,:root[data-theme="light"] .page-wrap h1,:root[data-theme="light"] .page-wrap h2,:root[data-theme="light"] .article-title,:root[data-theme="light"] .article-body h2,:root[data-theme="light"] .article-related h2,:root[data-theme="light"] .contact-info-block h2,:root[data-theme="light"] .contact-topic-guide h3,:root[data-theme="light"] .blog-listing-header h1,:root[data-theme="light"] .blog-listing-card h2 a,:root[data-theme="light"] .blog-listing-editorial h2{color:#111827}
+:root[data-theme="light"] .btn-secondary{background:#fff;color:#111827;border-color:rgba(15,23,42,.18)}
+:root[data-theme="light"] .site-footer{background:#eef3fa;border-top-color:rgba(15,23,42,.08)}
+:root[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.08)}
+.home-only{display:none}
+.home-page .home-only{display:flex}
+
+/* Site-level theme switch: present on every page, not just the homepage. */
+.site-theme{
+  display:flex; gap:2px; align-items:center; flex:0 0 auto;
+  border:1px solid var(--border); border-radius:999px; padding:3px;
+  background:rgba(255,255,255,.04);
+}
+.site-theme button{
+  min-width:38px; height:26px; padding:0 8px; border:0; border-radius:999px;
+  background:none; color:var(--text-muted); cursor:pointer;
+  font-size:10px; font-weight:800; letter-spacing:.08em;
+  font-family:inherit;
+}
+.site-theme button.on{ background:var(--primary); color:#04121a; }
+.site-theme button[data-theme="dark"].on{ background:var(--primary); color:#04121a; }
+:root[data-theme="light"] .site-theme{ background:rgba(15,23,42,.04); }
+:root[data-theme="light"] .site-theme button.on{ background:#0e7490; color:#fff; }
+
+/* Mobile menu: layout lives here, not in the homepage's inline block, so every
+   page type (game, blog, static) gets the same menu structure. Scoped to the
+   nav rather than a page class — that page-scoped copy is what let game pages
+   ship a menu with no theme row. */
+@media (max-width: 900px){
+  .poki2-page .site-nav .nav-links.open{
+    display:flex; flex-direction:column; position:fixed;
+    top:var(--nav-height,68px); left:0; right:0;
+    height:calc(100vh - var(--nav-height,68px));
+    height:calc(100svh - var(--nav-height,68px));
+    background:var(--bg-card); padding:1.25rem 1rem 2rem;
+    overflow-y:auto; z-index:99; border-bottom:1px solid var(--border);
+  }
+  .poki2-page .site-nav .nav-links.open > li{ border-bottom:1px solid var(--border); }
+  .poki2-page .site-nav .nav-links.open > li > a{ display:block; width:100%; padding:.9rem .25rem; font-size:1.05rem; }
+  .poki2-page .mobile-theme-item{ display:none; }
+  .poki2-page .site-nav .nav-links.open .mobile-theme-item{
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    padding:1rem .25rem; font-weight:750; color:var(--text);
+  }
+  .poki2-page .site-nav .nav-links.open .nav-dropdown{
+    display:none; position:static; background:transparent; border:0; box-shadow:none;
+    padding:0 0 .5rem 1rem;
+  }
+  .poki2-page .site-nav .nav-links.open .nav-has-dropdown.open .nav-dropdown{ display:block; }
+  .poki2-page .site-nav .nav-links.open .nav-dropdown li a{ padding:.55rem .25rem; font-size:.95rem; }
+  .poki2-page .site-nav .nav-links.open .mobile-theme-item .poki2-theme{
+    display:flex; border:1px solid var(--border); border-radius:999px; padding:3px;
+    background:rgba(255,255,255,.04);
+  }
+  .poki2-page .site-nav .nav-links.open .mobile-theme-item .poki2-theme button{
+    min-width:52px; height:34px; font-size:11px; border:0; border-radius:999px;
+    background:none; color:var(--text-muted); cursor:pointer;
+    font-weight:800; letter-spacing:.08em; font-family:inherit;
+  }
+  .poki2-page .site-nav .nav-links.open .mobile-theme-item .poki2-theme button.on{
+    background:var(--primary); color:#04121a;
+  }
+  :root[data-theme="light"] .poki2-page .site-nav .nav-links.open .mobile-theme-item .poki2-theme{
+    background:rgba(15,23,42,.04);
+  }
+  :root[data-theme="light"] .poki2-page .site-nav .nav-links.open .mobile-theme-item .poki2-theme button.on{
+    background:#0e7490; color:#fff;
+  }
+}
+
+@media (max-width: 900px){
+  /* The homepage carries `.home-page .poki2-theme{display:flex}` in its own
+     inline block, which outranks a plain `.site-theme` rule. Bump specificity
+     here so the top-bar switch is consistently hidden on small screens and the
+     menu copy is the single reachable control. */
+  .poki2-page .site-nav .site-theme{ display:none; }
+}

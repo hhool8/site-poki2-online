@@ -1,0 +1,68 @@
+<nav class="site-nav" aria-label="Main navigation">
+    <a class="logo" href="/">
+      <img class="logo-mark" src="/favicon.svg" alt="Poki2" width="28" height="28" loading="eager">
+      <span>Poki2</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="/">Home</a></li>
+      <li class="nav-has-dropdown">
+        <a href="/fgame/" aria-haspopup="true" aria-expanded="false"><span>Games</span><span class="nav-caret" aria-hidden="true"></span></a>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="/fgame/">All Games</a></li>
+          <li><a href="/fgame/2-player-games">2 Player Games</a></li>
+          <li><a href="/fgame/action-shooter">Action &amp; Shooter</a></li>
+          <li><a href="/fgame/racing">Racing</a></li>
+          <li><a href="/fgame/platformer-arcade">Platformer &amp; Arcade</a></li>
+          <li><a href="/fgame/endless-runner">Endless Runner</a></li>
+          <li><a href="/fgame/puzzle">Puzzle</a></li>
+          <li><a href="/fgame/sports-io">Sports &amp; IO</a></li>
+        </ul>
+      </li>
+      <li><a href="/blog/">Blog</a></li>
+      <li class="mobile-theme-item">
+        <span>Theme</span>
+        <div class="poki2-theme" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Switch to day theme">DAY</button>
+          <button type="button" data-theme="dark" aria-label="Switch to night theme">NIGHT</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="poki2-theme site-theme" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-label="Switch to day theme">DAY</button>
+      <button type="button" data-theme="dark" aria-label="Switch to night theme">NIGHT</button>
+    </div>
+
+    <div class="poki2-nav-tools home-only">
+      <button class="mobile-search-jump" id="mobileSearchJump" type="button" aria-label="Search games" aria-expanded="false" aria-controls="mobileSearchPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </button>
+      <select class="poki2-lang" aria-label="Language">
+        <option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option>
+      </select>
+      <div class="poki2-fav-wrap">
+        <button class="poki2-fav" id="poki2FavJump" type="button" aria-label="Favorites" aria-haspopup="true" aria-expanded="false">♥ <b id="poki2FavCount">0</b></button>
+        <div class="poki2-fav-menu" id="poki2FavMenu" role="menu" aria-label="Favorites" hidden>
+          <div class="poki2-fav-menu-head"><span data-i18n="favTitle">Your favorites</span><button type="button" class="poki2-fav-close" id="poki2FavClose" aria-label="Close favorites">×</button></div>
+          <p class="poki2-fav-menu-desc" data-i18n="favDesc">Saved locally on this device. No account, no sync.</p>
+          <div class="hp-fav-grid" id="homeFavGrid"></div>
+          <div class="hp-empty" id="homeFavEmpty" data-i18n="favEmptyTitle">Nothing saved yet</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-search-wrap" id="nav-search-wrap">
+      <form class="nav-search-form" action="/search/" method="get" role="search" aria-label="Search Poki2" autocomplete="off">
+        <input class="nav-search-input" id="nav-search-input" type="search" name="q" placeholder="Search games..." aria-label="Search games" autocomplete="off" maxlength="100" aria-autocomplete="list" aria-controls="nav-search-dropdown" aria-expanded="false">
+        <button class="nav-search-btn" type="submit" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+      <div class="nav-search-dropdown" id="nav-search-dropdown" role="listbox" aria-label="Search suggestions" hidden></div>
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>

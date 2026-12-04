@@ -1,229 +1,260 @@
-<!-- Hero -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-badges">
-      <span class="hero-badge">🎮 Free HTML5 Games</span>
-      <span class="hero-badge">✅ No Download</span>
-      <span class="hero-badge">💨 Instant Browser Play</span>
-      <span class="hero-badge">📱 Mobile &amp; Desktop</span>
-    </div>
-    <h1>Free Browser Games — Play Online Instantly</h1>
-    <p class="hero-sub" style="text-align:center">Poki 2 (Poki2) is a free online games portal. Play curated HTML5 games across every genre — racing, puzzle, action, 2-player, and IO — straight in your browser. No download, no login, works on desktop and mobile.</p>
-    <div class="hero-ctas">
-      <a href="/fgame/" class="btn btn-primary" rel="noopener">Browse All Games →</a>
-      <a href="/blog/" class="btn btn-secondary">Read the Blog →</a>
-    </div>
-  </div>
-</section>
+<style id="home-ui-style">
+:root[data-theme="dark"]{--home-text:#eef3fb;--home-muted:#95a4bd;--home-card:#121d32;--home-card-alt:#18253f;--home-glass:rgba(12,19,34,.88);--home-chip-bg:rgba(18,29,50,.78);--home-border:rgba(148,163,184,.16);--home-border-strong:rgba(148,163,184,.28);--home-primary:#5eead4;--home-primary-strong:#22d3ee;--home-accent:#c4b5fd;--home-on-primary:#05201f;--home-halo-a:rgba(34,211,238,.16);--home-halo-b:rgba(167,139,250,.14);--home-shadow-sm:0 10px 24px rgba(0,0,0,.28);--home-shadow-lg:0 28px 80px rgba(0,0,0,.55);--home-note:#fcd34d}
+:root[data-theme="light"]{--home-text:#111827;--home-muted:#475569;--home-card:#ffffff;--home-card-alt:#f4f7fc;--home-glass:rgba(255,255,255,.88);--home-chip-bg:rgba(255,255,255,.82);--home-border:rgba(15,23,42,.10);--home-border-strong:rgba(15,23,42,.18);--home-primary:#0e7490;--home-primary-strong:#0891b2;--home-accent:#7c3aed;--home-on-primary:#ffffff;--home-halo-a:rgba(8,145,178,.13);--home-halo-b:rgba(124,58,237,.10);--home-shadow-sm:0 8px 22px rgba(15,23,42,.06);--home-shadow-lg:0 26px 70px rgba(15,23,42,.16);--home-note:#b45309}
+.home-page .site-nav{gap:1.1rem;background:var(--home-glass);border-bottom:1px solid var(--home-border);backdrop-filter:blur(18px) saturate(140%);padding-left:max(1.5rem,calc((100vw - 1220px)/2));padding-right:max(1.5rem,calc((100vw - 1220px)/2))}
+.home-page .site-nav .logo{gap:.55rem;font-size:1.12rem;letter-spacing:-.03em}
+.home-page .site-nav .logo-mark{width:32px;height:32px;border-radius:9px;background:var(--home-card);border:1px solid var(--home-border);padding:2px;box-shadow:var(--home-shadow-sm)}
+.home-page .site-nav .nav-links{gap:.25rem}
+.home-page .site-nav .nav-links a{font-size:.86rem;font-weight:650;padding:.48rem .68rem}
+.home-page .site-nav .nav-search-wrap{order:2;width:min(300px,27vw);margin-left:auto}
+.home-page .site-nav .poki2-nav-tools{order:3;margin-left:0;gap:.38rem}
+.home-page .site-nav .nav-toggle{order:4}
+.home-page .mobile-search-jump,.home-page .mobile-search-panel{display:none}
+.home-page .mobile-search-panel{position:fixed;top:var(--nav-height,68px);left:0;right:0;z-index:95;padding:.7rem 1rem;background:var(--home-glass);border-bottom:1px solid var(--home-border);box-shadow:var(--home-shadow-sm);backdrop-filter:blur(16px)}
+.home-page .mobile-search-panel form{display:flex;gap:.5rem;max-width:620px;margin:0 auto}
+.home-page .mobile-search-panel input{flex:1;min-width:0;padding:.7rem .9rem;border-radius:999px;border:1px solid var(--home-border-strong);background:var(--home-chip-bg);color:var(--home-text);font:inherit;font-size:.9rem}
+.home-page .mobile-search-panel button{border:0;border-radius:999px;padding:.65rem 1rem;background:var(--home-primary);color:var(--home-on-primary);font-weight:800}
+.home-page .hero{text-align:left;color:var(--home-text);padding:0;border-bottom:1px solid var(--home-border);background:radial-gradient(760px 360px at 12% -10%,var(--home-halo-a),transparent 60%),radial-gradient(620px 320px at 88% 12%,var(--home-halo-b),transparent 60%),linear-gradient(180deg,var(--surface),var(--bg-deep))}
+.home-page .hero::before{background-image:linear-gradient(var(--home-border) 1px,transparent 1px),linear-gradient(90deg,var(--home-border) 1px,transparent 1px);background-size:48px 48px;opacity:.32}
+.home-page .hero::after{inset:auto -10% -40% 40%;height:220px;background:radial-gradient(closest-side,var(--home-halo-b),transparent);filter:blur(10px)}
+.home-page .hero-inner{display:grid;grid-template-columns:1.16fr .84fr;gap:3rem;align-items:center;padding:4.2rem 1.5rem 3.8rem}
+.home-page .home-eyebrow{display:inline-flex;align-items:center;gap:.55rem;color:var(--home-primary-strong);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.home-page .home-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--home-primary-strong);box-shadow:0 0 0 4px rgba(94,234,212,.14)}
+.home-page .hero h1{max-width:13ch;text-align:left;font-size:clamp(2.45rem,4.25vw,3.85rem);line-height:1.04;letter-spacing:-.052em;margin:.9rem 0 1.15rem;font-weight:850;text-wrap:balance}
+.home-page .hero h1 span:first-child{color:var(--home-text);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor}
+.home-page .hero h1 span:last-child{background:linear-gradient(90deg,var(--home-primary-strong),var(--home-accent));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.home-page .hero .hero-sub{font-size:1.05rem;max-width:36rem;margin:0;text-align:left;color:var(--home-muted)}
+.home-page .hero-ctas{justify-content:flex-start;gap:.8rem;margin-top:1.6rem}
+.home-page .hero-ctas .btn-primary{background:var(--home-primary);border-color:transparent;color:var(--home-on-primary);box-shadow:0 8px 20px rgba(8,145,178,.24)}
+.home-page .hero-ctas .btn-secondary{background:var(--home-chip-bg);border-color:var(--home-border);color:var(--home-text);backdrop-filter:blur(8px)}
+.home-page .trust{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:flex-start;margin-top:1.8rem;font-size:.82rem;color:var(--home-muted)}
+.home-page .trust span+span::before{content:"·";margin-right:.9rem;color:var(--home-border-strong)}
+.home-page .hero-feature{position:relative;display:block;border:1px solid var(--home-border-strong);border-radius:26px;overflow:hidden;background:var(--home-card);box-shadow:var(--home-shadow-lg);transform:perspective(1000px) rotateY(-1.5deg);transition:transform .3s cubic-bezier(.22,.8,.24,1),border-color .2s}
+.home-page .hero-feature::before{content:"FEATURED";position:absolute;top:16px;left:16px;z-index:2;padding:.34rem .62rem;border-radius:999px;background:rgba(8,13,24,.66);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:.62rem;font-weight:850;letter-spacing:.12em;backdrop-filter:blur(10px)}
+.home-page .hero-feature:hover{transform:perspective(1000px) rotateY(0) translateY(-4px);border-color:var(--home-primary-strong)}
+.home-page .hero-feature img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.home-page .hero-feature:hover img{transform:scale(1.035)}
+.home-page .hero-feature .play-overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(4,8,16,.72),transparent 55%)}
+.home-page .play-circle{width:68px;height:68px;border-radius:50%;background:var(--home-primary);color:var(--home-on-primary);display:grid;place-items:center;font-size:1.55rem;font-weight:900;box-shadow:0 0 0 10px rgba(94,234,212,.14)}
+.home-page .hero-feature-meta{position:absolute;left:0;right:0;bottom:0;padding:1.2rem;display:flex;justify-content:space-between;align-items:end;gap:1rem;color:#fff}
+.home-page .hero-feature-meta h3{font-size:1.16rem;line-height:1.2}
+.home-page .hero-feature-meta small{color:rgba(255,255,255,.78)}
+.home-page .hero-feature-meta .guide-badge{border-color:rgba(255,255,255,.45);color:#fff}
+.home-page .home-chips-wrap{position:sticky;top:var(--nav-height,68px);z-index:90;background:var(--home-glass);border-bottom:1px solid var(--home-border);backdrop-filter:blur(14px)}
+.home-page .home-chips{display:flex;gap:.5rem;overflow-x:auto;padding:.75rem 0 .85rem;scrollbar-width:none}
+.home-page .home-chips::-webkit-scrollbar{display:none}
+.home-page .home-chip{white-space:nowrap;border:1px solid var(--home-border);background:var(--home-chip-bg);color:var(--home-muted);border-radius:999px;padding:.48rem .95rem;font-size:.84rem;font-weight:600;transition:background .18s,color .18s,border-color .18s}
+.home-page .home-chip.on{background:var(--home-primary);border-color:var(--home-primary);color:var(--home-on-primary);font-weight:800;box-shadow:0 4px 14px rgba(8,145,178,.2)}
+.home-page .home-chips-title{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--home-muted);padding:.85rem 0 0}
+.home-page .home-section{padding:3.4rem 0}
+.home-page .home-section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.home-page .home-section-head .section-title{font-size:1.65rem;letter-spacing:-.03em;color:var(--home-text);text-align:left;margin:0}
+.home-page .home-section-head .section-sub{text-align:left;margin:.35rem 0 0;max-width:40rem}
+.home-page .home-count{font-size:.78rem;color:var(--home-muted);background:var(--home-chip-bg);border:1px solid var(--home-border);border-radius:999px;padding:.25rem .65rem}
+.home-page .featured-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem}
+.home-page .hp-card{position:relative;background:var(--home-card);border:1px solid var(--home-border);border-radius:22px;overflow:hidden;box-shadow:var(--home-shadow-sm);transition:transform .22s,border-color .22s,box-shadow .22s}
+.home-page .hp-card:hover{transform:translateY(-5px);border-color:var(--home-primary-strong);box-shadow:var(--home-shadow-lg)}
+.home-page .hp-card .featured-card{display:block;width:100%;border:0;border-radius:0;background:none;color:var(--home-text);text-decoration:none;padding:0}
+.home-page .hp-card .featured-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--home-card-alt);transition:transform .35s cubic-bezier(.22,.8,.24,1)}
+.home-page .hp-card:hover .featured-card img{transform:scale(1.045)}
+.home-page .hp-card .featured-card-label{display:block;padding:.85rem 1rem 0;font-size:.92rem;font-weight:750;color:var(--home-text);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-page .hp-card .featured-card-src{display:block;padding:.15rem 1rem 1rem;font-size:.72rem;color:var(--home-muted);text-align:left}
+.home-page .hp-heart{position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;border:1px solid var(--home-border-strong);background:var(--home-chip-bg);color:var(--home-text);backdrop-filter:blur(10px);box-shadow:var(--home-shadow-sm);cursor:pointer;display:grid;place-items:center;font-size:1rem;line-height:1;z-index:2;transition:transform .18s,background .18s,color .18s}
+.home-page .hp-heart:hover{transform:scale(1.08)}
+.home-page .hp-heart.on{background:var(--home-primary);border-color:var(--home-primary);color:var(--home-on-primary)}
+.home-page .hp-no-results{grid-column:1/-1;padding:3rem 1rem;text-align:center;border:1px dashed var(--home-border-strong);border-radius:20px;color:var(--home-muted);background:var(--home-card)}
+.home-page .hp-guide{position:absolute;left:9px;top:9px;background:var(--home-chip-bg);border:1px solid var(--home-primary-strong);border-radius:999px;padding:.22rem .48rem;font-size:.65rem;font-weight:800;color:var(--home-primary-strong);z-index:2}
+.home-page .hp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.home-page .hp-panel{position:relative;background:linear-gradient(160deg,var(--home-card),var(--home-card-alt));border:1px solid var(--home-border);border-radius:22px;padding:1.25rem;box-shadow:var(--home-shadow-sm);overflow:hidden}
+.home-page #guides .hp-panel::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--home-primary-strong),var(--home-accent))}
+.home-page .hp-panel h2,.home-page .hp-panel h3{font-size:1.02rem;line-height:1.3;margin:0 0 .55rem;color:var(--home-text)}
+.home-page .hp-panel p{font-size:.85rem;color:var(--home-muted);line-height:1.55}
+.home-page .hp-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.home-page .hp-pills a{font-size:.75rem;font-weight:700;color:var(--home-primary-strong);border:1px solid var(--home-border);border-radius:999px;padding:.25rem .6rem;background:var(--home-chip-bg)}
+.home-page .poki2-fav-wrap{position:relative}
+.home-page .poki2-fav-menu{position:absolute;top:calc(100% + 10px);right:0;width:min(320px,86vw);max-height:min(70vh,460px);overflow-y:auto;background:var(--home-card);border:1px solid var(--home-border-strong);border-radius:18px;box-shadow:var(--home-shadow-lg);padding:1rem;z-index:300;text-align:left}
+.home-page .poki2-fav-menu[hidden]{display:none}
+.home-page .poki2-fav-menu-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:800;font-size:.98rem;color:var(--home-text)}
+.home-page .poki2-fav-close{border:0;background:none;color:var(--home-muted);font-size:1.35rem;line-height:1;cursor:pointer;padding:0 .15rem}
+.home-page .poki2-fav-menu-desc{font-size:.76rem;color:var(--home-muted);line-height:1.5;margin:.35rem 0 .8rem}
+.home-page .hp-fav-grid{display:flex;flex-direction:column;gap:.5rem}
+.home-page .hp-empty{background:var(--home-chip-bg);border:1px dashed var(--home-border-strong);border-radius:14px;padding:1.4rem;text-align:center;color:var(--home-muted);font-size:.82rem}
+.home-page .fav-item{display:flex;align-items:center;gap:.5rem;background:var(--home-card-alt);border:1px solid var(--home-border);border-radius:12px;padding:.4rem .5rem}
+.home-page .fav-item>a{display:flex;align-items:center;gap:.65rem;flex:1;min-width:0;text-decoration:none;color:var(--home-text)}
+.home-page .fav-item img{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:0 0 46px}
+.home-page .fav-item-name{font-size:.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-page .fav-item-rm{border:0;background:none;color:var(--home-muted);cursor:pointer;font-size:1.15rem;line-height:1;padding:.2rem .35rem;flex:0 0 auto}
+.home-page .fav-item-rm:hover{color:var(--home-primary-strong)}
+.home-page .home-viewall{text-align:center;margin-top:2rem}
+.home-page .faq-toggle{transition:transform .18s}
+.home-page details[open] .faq-toggle{transform:rotate(0deg)}
+.home-page .poki2-lang{max-width:130px;padding:.45rem .8rem;font-size:.84rem;font-weight:750;border-radius:999px;border:1px solid var(--home-border);background:var(--home-chip-bg);color:var(--home-text);box-shadow:var(--home-shadow-sm)}
+.home-page .poki2-theme{display:flex;gap:2px;background:var(--home-chip-bg);border:1px solid var(--home-border);border-radius:999px;padding:3px}
+.home-page .poki2-theme button{min-width:34px;height:28px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--home-muted);font-size:10px;font-weight:850;letter-spacing:.08em}
+.home-page .poki2-theme button.on{background:var(--home-primary);color:var(--home-on-primary)}
+.home-page .poki2-fav{border:1px solid var(--home-border);background:var(--home-chip-bg);color:var(--home-text);border-radius:999px;padding:.48rem .85rem;font-size:.88rem;font-weight:750;box-shadow:var(--home-shadow-sm)}
+.home-page .poki2-fav b{color:var(--home-primary-strong)}
+.home-page .footer-ad p{font-size:.84rem;line-height:1.7}
+.home-page .footer-ad .footer-link-list{gap:.3rem}
+@media(max-width:1100px){.home-page .site-nav{gap:.7rem}.home-page .site-nav .nav-links a{padding:.45rem .5rem;font-size:.82rem}.home-page .site-nav .nav-search-wrap{width:min(240px,24vw)}.home-page .site-nav .poki2-lang{max-width:106px;padding:.42rem .55rem;font-size:.78rem}.home-page .hero-inner{gap:2rem}.home-page .featured-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.home-page .site-nav .nav-links{display:none}.home-page .site-nav .nav-toggle{display:flex;margin-left:.1rem}.home-page .site-nav .nav-search-wrap{width:min(330px,42vw)}.home-page .hero h1{font-size:clamp(2.3rem,6vw,3.4rem)}.home-page .site-nav .nav-links.open{display:flex;flex-direction:column;position:fixed;top:var(--nav-height,68px);left:0;right:0;height:calc(100vh - var(--nav-height,68px));height:calc(100svh - var(--nav-height,68px));background:var(--home-card);padding:1.25rem 1rem 2rem;overflow-y:auto;z-index:99;border-bottom:1px solid var(--home-border)}.home-page .site-nav .nav-links.open li{border-bottom:1px solid var(--home-border)}.home-page .site-nav .nav-links.open>li>a{font-size:1.05rem;padding:.9rem .25rem;display:block;width:100%}.home-page .site-nav .nav-links.open .mobile-theme-item{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem .25rem;color:var(--home-text);font-weight:750}.home-page .site-nav .nav-links.open .nav-dropdown{display:none;position:static;background:transparent;border:0;box-shadow:none;padding:0 0 .5rem 1rem}.home-page .site-nav .nav-links.open .nav-has-dropdown.open .nav-dropdown{display:block}.home-page .site-nav .nav-links.open .nav-dropdown li a{padding:.55rem .25rem;font-size:.95rem}.home-page .site-nav .nav-links.open .mobile-theme-item .poki2-theme{background:var(--home-chip-bg);border:1px solid var(--home-border)}.home-page .site-nav .nav-links.open .mobile-theme-item .poki2-theme button{height:34px;min-width:52px;font-size:11px}}
+@media(max-width:760px){.home-page .container{padding-left:1rem;padding-right:1rem}.home-page .site-nav{gap:.45rem;padding:0 .8rem;backdrop-filter:none}.home-page .site-nav .logo{font-size:1rem;gap:.4rem}.home-page .site-nav .logo-mark{width:29px;height:29px}.home-page .site-nav .nav-search-wrap{display:none}.home-page .site-nav .poki2-nav-tools{margin-left:auto;gap:.3rem}.home-page .site-nav .poki2-lang{flex:0 0 88px;width:88px;max-width:88px;height:38px;padding:.36rem .5rem;font-size:.74rem;border-radius:10px}.home-page .site-nav .poki2-nav-tools>.poki2-theme{display:none}.home-page .site-nav .poki2-fav{display:inline-flex;align-items:center;justify-content:center;height:38px;min-width:50px;padding:0 .6rem;font-size:.8rem}.home-page .mobile-search-jump{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--home-border);border-radius:999px;background:var(--home-chip-bg);color:var(--home-text);box-shadow:var(--home-shadow-sm)}.home-page .mobile-search-jump svg{width:16px;height:16px}.home-page .mobile-search-panel.on{display:block}.home-page .poki2-fav-menu{position:fixed;top:auto;right:12px;left:12px;bottom:64px;width:auto;max-height:56vh}.home-page .hero-inner{grid-template-columns:1fr;gap:1.6rem;padding:2.5rem 1rem 2.1rem}.home-page .hero h1{font-size:clamp(2rem,9.2vw,2.7rem);max-width:15ch}.home-page .hero .hero-sub{font-size:.98rem}.home-page .hero-feature{transform:none;border-radius:20px}.home-page .hero-feature:hover{transform:translateY(-2px)}.home-page .hero-ctas .btn{flex:1;justify-content:center;padding:.72rem 1rem}.home-page .trust{gap:.55rem;font-size:.76rem}.home-page .trust span+span::before{margin-right:.55rem}.home-page .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.home-page .hp-card{border-radius:16px}.home-page .hp-card .featured-card-label{padding:.72rem .75rem 0;font-size:.86rem}.home-page .hp-card .featured-card-src{padding:.12rem .75rem .8rem;font-size:.68rem}.home-page .hp-grid{grid-template-columns:1fr}.home-page .home-section{padding:2.35rem 0}.home-page .home-section-head .section-title{font-size:1.42rem}.home-page .home-chips-wrap{top:var(--nav-height,68px)}.home-page .home-chips-title{font-size:.7rem}.home-page .home-chip{padding:.44rem .8rem;font-size:.78rem}.home-page .hp-panel{border-radius:18px}.home-page .footer-inner{grid-template-columns:1fr 1fr;gap:1.6rem}.home-page .footer-col--brand{grid-column:1/-1}.home-page .footer-ad{grid-column:1/-1}}
+@media(max-width:400px){.home-page .site-nav .logo span{display:none}.home-page .site-nav{gap:.35rem}.home-page .site-nav .poki2-lang{flex-basis:82px;width:82px}.home-page .hero-ctas{flex-direction:column}.home-page .trust span+span::before{display:none}.home-page .trust{gap:.35rem .8rem}.home-page .footer-inner{grid-template-columns:1fr}.home-page .footer-ad,.home-page .footer-col--brand{grid-column:auto}}
+</style>
 
-<!-- Stats -->
-<div class="stats-bar">
-  <div class="stat-item"><span class="stat-value">Free</span><div class="stat-label">HTML5 Games</div></div>
-  <div class="stat-item"><span class="stat-value">2</span><div class="stat-label">Poki2 Sites</div></div>
-  <div class="stat-item"><span class="stat-value">10+</span><div class="stat-label">Game Categories</div></div>
-  <div class="stat-item"><span class="stat-value">0</span><div class="stat-label">Downloads Needed</div></div>
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="home-eyebrow" data-i18n="heroEyebrow">Free browser games · no download</span>
+      <h1><span data-i18n="heroTitleA">Free Browser Games — Play Geometry Dash, 2048</span> <span data-i18n="heroTitleB">&amp; More Online</span></h1>
+      <p class="hero-sub" data-i18n="heroDesc">Curated HTML5 games you can play right now. Learn the rules, read the level, break the hard part — then hit play. Works on desktop and mobile, no account required.</p>
+      <div class="hero-ctas">
+        <a href="#trending" class="btn btn-primary" data-i18n="heroBrowse">Browse games →</a>
+        <button class="btn btn-secondary" id="homeSurprise" data-i18n="heroRandom">Surprise me</button>
+      </div>
+      <div class="trust"><span data-i18n="trust1">No download</span><span data-i18n="trust2">No sign-up</span><span data-i18n="trust3">Favorites saved on this device</span></div>
+    </div>
+    <a class="hero-feature" href="/fgame/slope" aria-label="Play Slope">
+      <img src="/imgs/fgame/h/slope.74978f36c654.webp" alt="Slope" width="512" height="384" fetchpriority="high">
+      <div class="play-overlay"><span class="play-circle">▶</span></div>
+      <div class="hero-feature-meta"><div><h3>Slope</h3><small data-i18n="featureMeta">Endless Runner · 1 player</small></div></div>
+    </a>
+  </div>
+</header>
+
+<div class="home-chips-wrap" id="homeChipsWrap">
+  <div class="container"><div class="home-chips-title" data-i18n="browseGenres">Browse free games by genre</div><div class="home-chips" id="homeChips"></div></div>
 </div>
 
-<!-- Genre hubs (primary keyword + internal-link surface).
-     Every target URL is a real, non-404 page: the 7 catalogue genres at
-     /fgame/<slug>, the dedicated 2-player hub, and the IO / Unblocked guides. -->
-<section style="padding:2.5rem 0 1rem">
-  <div class="container">
-    <h2 class="section-title" style="text-align:center">Browse Free Games by Category</h2>
-    <p class="section-sub" style="text-align:center">Pick a genre and jump straight to free, instant-play games — no download required.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.25rem">
-      <a href="/fgame/2-player-games" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🎮</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">2 Player Games</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Local co-op &amp; versus for two.</div>
-      </a>
-      <a href="/fgame/racing" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🏎️</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Racing Games</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Drift, stunt &amp; circuit racing.</div>
-      </a>
-      <a href="/fgame/puzzle" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🧩</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Puzzle Games</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Brain teasers, match &amp; logic.</div>
-      </a>
-      <a href="/fgame/action-shooter" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🔫</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Action Games</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Shooters, defense &amp; fast challenges.</div>
-      </a>
-      <a href="/fgame/sports-io" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">⚽</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Sports &amp; IO</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Basketball, tennis &amp; live arenas.</div>
-      </a>
-      <a href="/fgame/endless-runner" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🏃</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Endless Runner</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">One input, rising speed, instant restart.</div>
-      </a>
-      <a href="/fgame/platformer-arcade" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🕹️</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Platformer &amp; Arcade</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Stickman, voxel &amp; physics arcade.</div>
-      </a>
-      <a href="/fgame/idle-sandbox" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🪙</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Idle &amp; Sandbox</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Clicker &amp; incremental games.</div>
-      </a>
-      <a href="/blog/what-are-io-games" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🌐</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">IO Games</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Multiplayer browser arenas, explained.</div>
-      </a>
-      <a href="/blog/unblocked-games-at-school-2026" style="display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s">
-        <div style="font-size:1.7rem;line-height:1">🔓</div>
-        <div style="margin:.45rem 0 .3rem;font-weight:700;color:#fff">Unblocked Games</div>
-        <div style="font-size:.85rem;color:var(--text-muted);line-height:1.4">Play at school &amp; work.</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Ad unit: below genre hubs -->
 <div class="ad-unit ad-unit--leaderboard" style="max-width:1200px;margin:0 auto;padding:0 1.5rem">
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-5676206764686662"
-       data-ad-slot="9902197949"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5676206764686662" data-ad-slot="9902197949" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>poki2PushAd(document.currentScript.previousElementSibling);</script>
 </div>
 
-<!-- Featured Games Grid -->
-<section style="padding:3rem 0">
+<section class="home-section" id="trending">
   <div class="container">
-    <h2 class="section-title" style="text-align:center">Popular Free Games to Play Now</h2>
-    <p class="section-sub" style="text-align:center">Click any game to open its own page with an embedded player, full controls guide, and strategy tips.</p>
+    <div class="home-section-head">
+      <div><h2 class="section-title" data-i18n="trendTitle">Popular Free Browser Games Right Now</h2><p class="section-sub" data-i18n="trendDesc">Geometry Dash, 2048, Shell Shockers and more — real games from the Poki2 catalogue. Tap ♥ to save, no login.</p></div>
+      <span class="home-count" id="resultCount">20 games</span>
+    </div>
     <!-- GENERATED_FEATURED_GRID -->
-    <div style="text-align:center;margin-top:1.5rem">
-      <a href="/fgame/" class="btn btn-secondary">Browse All Games with Guides &rarr;</a>
-    </div>
+    <div class="home-viewall"><a href="/fgame/" class="btn btn-secondary"><span data-i18n="heroBrowse">Browse games →</span></a></div>
   </div>
 </section>
 
-<!-- Blog -->
-<section>
+<section class="home-section" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="container">
-    <h2 class="section-title" style="text-align:center">From the Poki2 Blog</h2>
-    <p class="section-sub" style="text-align:center">Game guides, top lists, and strategy articles — updated regularly.</p>
-
-    <div class="blog-grid">
-      <a href="/blog/best-browser-games-2026" class="blog-card">
-        <span class="blog-card-cat">Top Lists</span>
-        <h3 class="blog-card-title">The 15 Best Free Browser Games of 2026</h3>
-        <p class="blog-card-desc">Our editors picked the 15 best free browser games you can play right now — no download, no login, just open and play.</p>
-        <span class="blog-card-meta">April 2026 &middot; 6 min read</span>
-      </a>
-      <a href="/blog/what-are-io-games" class="blog-card">
-        <span class="blog-card-cat">Guides</span>
-        <h3 class="blog-card-title">What Are .IO Games? Your Complete Guide</h3>
-        <p class="blog-card-desc">.IO games are lightweight multiplayer browser games. Learn what makes them special, which ones are the best, and where to play free.</p>
-        <span class="blog-card-meta">April 2026 &middot; 5 min read</span>
-      </a>
-      <a href="/blog/best-multiplayer-browser-games" class="blog-card">
-        <span class="blog-card-cat">Top Lists</span>
-        <h3 class="blog-card-title">6 Best Multiplayer Browser Games Right Now</h3>
-        <p class="blog-card-desc">Compete against real players in these top multiplayer games. No downloads, no accounts — just open your browser and start playing.</p>
-        <span class="blog-card-meta">April 2026 &middot; 5 min read</span>
-      </a>
-      <a href="/blog/geometry-dash-complete-guide" class="blog-card">
-        <span class="blog-card-cat">Guides</span>
-        <h3 class="blog-card-title">Geometry Dash: Complete Guide to Every Level &amp; Mechanic</h3>
-        <p class="blog-card-desc">All 21 official levels explained with tips, secret coins, and game modes — a complete reference for beginners through experts.</p>
-        <span class="blog-card-meta">April 2026 &middot; 9 min read</span>
-      </a>
-      <a href="/blog/cookie-clicker-complete-guide" class="blog-card">
-        <span class="blog-card-cat">Guides</span>
-        <h3 class="blog-card-title">Cookie Clicker: Grandmapocalypse, Prestige &amp; Tips</h3>
-        <p class="blog-card-desc">Master every building, survive the Grandmapocalypse, and maximize your prestige resets with our comprehensive Cookie Clicker walkthrough.</p>
-        <span class="blog-card-meta">April 2026 &middot; 9 min read</span>
-      </a>
-      <a href="/blog/beginners-guide-to-browser-games" class="blog-card">
-        <span class="blog-card-cat">Guides</span>
-        <h3 class="blog-card-title">Beginner's Guide to Browser Games</h3>
-        <p class="blog-card-desc">New to browser gaming? Learn what HTML5 games are, how they compare to console games, and which titles to start with based on your playstyle.</p>
-        <span class="blog-card-meta">April 2026 &middot; 8 min read</span>
-      </a>
-    </div>
-    <div class="blog-view-all">
-      <a href="/blog/" class="btn btn-secondary">View All Articles →</a>
+    <div class="home-section-head"><div><span class="home-eyebrow" data-i18n="genreEyebrow">POPULAR RIGHT NOW</span><p class="section-sub" data-i18n="genreIntro">Six quick ways into the Poki2 catalogue — pick a genre, then open a game.</p></div></div>
+    <div class="hp-grid">
+      <article class="hp-panel"><h2 data-i18n="gPuzzleTitle">Puzzle &amp; merge games: 2048, Tetris, 2048 Drop</h2><p data-i18n="gPuzzleDesc">Match, stack and merge numbers or blocks. Short rounds, clear goals, instant restart.</p><div class="hp-pills"><a href="https://play.poki2.online/game/2/2048/">2048</a><a href="/fgame/tetris">Tetris</a><a href="/fgame/2048-drop">2048 Drop</a></div></article>
+      <article class="hp-panel"><h2 data-i18n="gRhythmTitle">Rhythm &amp; skill games: Geometry Dash, Stickman Hook</h2><p data-i18n="gRhythmDesc">One-tap timing games built around memorising short, hard sections.</p><div class="hp-pills"><a href="/fgame/geometry-dash">Geometry Dash</a><a href="/fgame/stickman-hook">Stickman Hook</a></div></article>
+      <article class="hp-panel"><h2 data-i18n="gIoTitle">.IO &amp; multiplayer games: Slither.io, Shell Shockers, Smash Karts</h2><p data-i18n="gIoDesc">Shared arenas, short rounds and a new lobby in seconds — no download, no account.</p><div class="hp-pills"><a href="/fgame/slither-io">Slither.io</a><a href="/fgame/shell-shockers">Shell Shockers</a><a href="/fgame/smash-karts">Smash Karts</a></div></article>
+      <article class="hp-panel"><h2 data-i18n="gRunnerTitle">Endless runner games: Subway Surfers, Run 3, Slope</h2><p data-i18n="gRunnerDesc">Lane dodges, tunnel jumps and downhill runs where the only goal is one more try.</p><div class="hp-pills"><a href="/fgame/subway-surfers">Subway Surfers</a><a href="/fgame/run-3">Run 3</a><a href="/fgame/slope">Slope</a></div></article>
+      <article class="hp-panel"><h2 data-i18n="gRacingTitle">Racing &amp; driving games: Drift Hunters, American Truck Driving</h2><p data-i18n="gRacingDesc">Drift, stunt and long-haul driving with simple controls and instant restarts.</p><div class="hp-pills"><a href="/fgame/drift-hunters">Drift Hunters</a><a href="/fgame/american-truck-driving">American Truck Driving</a></div></article>
+      <article class="hp-panel"><h2 data-i18n="gIdleTitle">Idle &amp; clicker games: Cookie Clicker, Astro Robot Clicker</h2><p data-i18n="gIdleDesc">Click, upgrade, let it run — progress keeps stacking while you play.</p><div class="hp-pills"><a href="/fgame/cookie-clicker">Cookie Clicker</a><a href="/fgame/astro-robot-clicker">Astro Robot Clicker</a></div></article>
     </div>
   </div>
 </section>
 
-<!-- Ad unit: above FAQ -->
+<section class="home-section" id="guides" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="home-section-head"><div><h2 class="section-title" data-i18n="guideTitle">Game guides: rules, levels and hard parts</h2><p class="section-sub" data-i18n="guideDesc">Start with a sourced Geometry Dash guide; more titles are being prepared.</p></div></div>
+    <div class="hp-grid">
+      <article class="hp-panel"><h3>2048</h3><p><strong data-i18n="guideRules">Rules</strong> · <span data-i18n="g2048Rules">Slide tiles so equal numbers merge; reach the 2048 tile.</span></p><p><strong data-i18n="guideLevels">Levels</strong> · <span data-i18n="g2048Levels">No fixed levels — the board tightens as high tiles accumulate.</span></p><p><strong data-i18n="guideHard">Hard parts</strong> · <span data-i18n="g2048Hard">Keep the largest tile in one corner; avoid splitting the top row.</span></p><p style="font-size:.76rem;color:var(--home-note)" data-i18n="fnote">Preview — source verification pending.</p></article>
+      <article class="hp-panel"><h3>Geometry Dash</h3><p><strong data-i18n="guideRules">Rules</strong> · <span data-i18n="gGdRules">One-tap rhythm jumping; a collision restarts the attempt.</span></p><p><strong data-i18n="guideLevels">Levels</strong> · <span data-i18n="gGdLevels">Official levels introduce new icons and mechanic combinations.</span></p><p><strong data-i18n="guideHard">Hard parts</strong> · <span data-i18n="gGdHard">Learn the beat before reacting; practise short sections first.</span></p><p style="font-size:.76rem;color:var(--home-note)" data-i18n="fnoteReady">Compiled from verified sources.</p></article>
+      <article class="hp-panel"><h3>Shell Shockers</h3><p><strong data-i18n="guideRules">Rules</strong> · <span data-i18n="gSsRules">Browser FPS with egg weapons; quick rounds, instant respawn.</span></p><p><strong data-i18n="guideLevels">Levels</strong> · <span data-i18n="gSsLevels">Maps rotate rather than levels; each map changes sightlines.</span></p><p><strong data-i18n="guideHard">Hard parts</strong> · <span data-i18n="gSsHard">Reload behind cover; pre-aim common lanes before peeking.</span></p><p style="font-size:.76rem;color:var(--home-note)" data-i18n="fnote">Preview — source verification pending.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="network" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="home-section-head"><div><h2 class="section-title" data-i18n="netTitle">One network, three sites</h2><p class="section-sub" data-i18n="fnetwork">The only page hosts after the downline</p></div></div>
+    <div class="hp-grid">
+      <article class="hp-panel"><h3>poki2.online</h3><p data-i18n="netApexDesc">Editorial hub · deep guides with rules, level reading and difficulty breakdown.</p><p><a href="/" data-i18n="open">Open →</a></p></article>
+      <article class="hp-panel"><h3>play.poki2.online</h3><p data-i18n="netPlayDesc">Playable catalogue · keeps its current games, unified with the main site.</p><p><a href="https://play.poki2.online/" data-i18n="open">Open →</a></p></article>
+      <article class="hp-panel"><h3>azgames.poki2.online</h3><p data-i18n="netAzDesc">A–Z directory · quick pick, difficulty notes, no login.</p><p><a href="https://azgames.poki2.online/" data-i18n="open">Open →</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="container">
+    <div class="home-section-head"><div><h2 class="section-title" data-i18n="funderstand">Understand a game before you play</h2><p class="section-sub">Game guides, top lists, and strategy articles.</p></div></div>
+    <div class="blog-grid">
+      <a href="/blog/best-browser-games-2026" class="blog-card"><span class="blog-card-cat">Top Lists</span><h3 class="blog-card-title">The 15 Best Free Browser Games of 2026</h3><p class="blog-card-desc">Our editors picked the 15 best free browser games you can play right now — no download, no login, just open and play.</p><span class="blog-card-meta">October 3, 2026 &middot; 8 min read</span></a>
+      <a href="/blog/what-are-io-games" class="blog-card"><span class="blog-card-cat">Guides</span><h3 class="blog-card-title">What Are .IO Games? Your Complete Guide</h3><p class="blog-card-desc">.IO games are lightweight multiplayer browser games. Learn what makes them special, which ones are the best, and where to play free.</p><span class="blog-card-meta">July 27, 2026 &middot; 7 min read</span></a>
+      <a href="/blog/best-multiplayer-browser-games" class="blog-card"><span class="blog-card-cat">Top Lists</span><h3 class="blog-card-title">6 Best Multiplayer Browser Games Right Now</h3><p class="blog-card-desc">Compete against real players in these top multiplayer games. No downloads, no accounts — just open your browser and start playing.</p><span class="blog-card-meta">November 4, 2026 &middot; 7 min read</span></a>
+      <a href="/blog/geometry-dash-complete-guide" class="blog-card"><span class="blog-card-cat">Guides</span><h3 class="blog-card-title">Geometry Dash: Complete Guide to Every Level &amp; Mechanic</h3><p class="blog-card-desc">All 21 official levels explained with tips, secret coins, and game modes — a complete reference for beginners through experts.</p><span class="blog-card-meta">September 27, 2026 &middot; 9 min read</span></a>
+      <a href="/blog/cookie-clicker-complete-guide" class="blog-card"><span class="blog-card-cat">Guides</span><h3 class="blog-card-title">Cookie Clicker: Grandmapocalypse, Prestige &amp; Tips</h3><p class="blog-card-desc">Master every building, survive the Grandmapocalypse, and maximize your prestige resets with our comprehensive Cookie Clicker walkthrough.</p><span class="blog-card-meta">September 27, 2026 &middot; 9 min read</span></a>
+      <a href="/blog/beginners-guide-to-browser-games" class="blog-card"><span class="blog-card-cat">Guides</span><h3 class="blog-card-title">Beginner's Guide to Browser Games</h3><p class="blog-card-desc">New to browser gaming? Learn what HTML5 games are, how they compare to console games, and which titles to start with based on your playstyle.</p><span class="blog-card-meta">October 4, 2026 &middot; 8 min read</span></a>
+    </div>
+    <div class="blog-view-all"><a href="/blog/" class="btn btn-secondary">View All Articles →</a></div>
+  </div>
+</section>
+
 <div class="ad-unit ad-unit--leaderboard" style="max-width:1200px;margin:0 auto;padding:0 1.5rem">
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-5676206764686662"
-       data-ad-slot="5667004696"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5676206764686662" data-ad-slot="5667004696" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>poki2PushAd(document.currentScript.previousElementSibling);</script>
 </div>
 
-<!-- FAQ Section -->
-<section style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+<section style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="container">
     <h2 class="section-title" style="text-align:center">Frequently Asked Questions</h2>
     <p class="section-sub" style="text-align:center">Everything you need to know about playing free browser games on Poki 2.</p>
-
-    <div style="max-width: 820px; margin: 2rem auto 0; display: flex; flex-direction: column; gap: 1.25rem;">
-
-      <details style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;" open>
-        <summary style="font-weight: 700; font-size: 1.05rem; color: #fff; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-          Are all games on Poki2 completely free?
-          <span style="color: var(--primary); font-size: 1.4rem; line-height: 1;">+</span>
-        </summary>
-        <p style="color: var(--text-muted); margin-top: 0.75rem; line-height: 1.7;">Yes — every game across the entire Poki2 network is free to play with no purchase required. The sites are supported by display advertising (powered by Google AdSense), which keeps everything free for players. There are no premium tiers, no paywalled games, no in-app purchases you need to make progress, and no subscription fees. You can play every game on every site as many times as you want at no cost.</p>
-      </details>
-
-      <details style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;">
-        <summary style="font-weight: 700; font-size: 1.05rem; color: #fff; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-          How does Poki2 review and curate games?
-          <span style="color: var(--primary); font-size: 1.4rem; line-height: 1;">+</span>
-        </summary>
-        <p style="color: var(--text-muted); margin-top: 0.75rem; line-height: 1.7;">Poki2 reviews each game before it is listed. We check load speed, control quality, browser compatibility, and whether the game fits the target audience. That review step helps us keep the network useful, stable, and readable for players who want a clean, fast way to find browser games without low-quality or unreliable experiences.</p>
-      </details>
-
-      <details style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;">
-        <summary style="font-weight: 700; font-size: 1.05rem; color: #fff; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-          Do I need to create an account to play?
-          <span style="color: var(--primary); font-size: 1.4rem; line-height: 1;">+</span>
-        </summary>
-        <p style="color: var(--text-muted); margin-top: 0.75rem; line-height: 1.7;">No account is required to play any game on the Poki2 network. You can go directly from clicking a link to playing a game in seconds — no registration form, no email verification, no password to remember. Some games save progress locally in your browser using local storage, which means your progress persists between sessions without any account. If you clear your browser data, local game saves may be lost, but no account sign-in is ever required.</p>
-      </details>
-
-      <details style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;">
-        <summary style="font-weight: 700; font-size: 1.05rem; color: #fff; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-          Do the games work on mobile and tablet?
-          <span style="color: var(--primary); font-size: 1.4rem; line-height: 1;">+</span>
-        </summary>
-        <p style="color: var(--text-muted); margin-top: 0.75rem; line-height: 1.7;">Most games on the Poki2 network are designed to work on both desktop and mobile browsers. Touch controls are supported on games that have been optimised for touchscreen. However, some games — particularly those that require keyboard shortcuts, precise mouse control, or split-keyboard two-player input — are better suited to desktop play. Each game page notes the recommended platform. Mobile users on iOS Safari and Android Chrome will find the largest selection of compatible titles at <a href="https://play.poki2.online/" style="color: var(--primary)">Poki2 Play</a>.</p>
-      </details>
-
-      <details style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;">
-        <summary style="font-weight: 700; font-size: 1.05rem; color: #fff; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-          Should I play free browser games at school or work?
-          <span style="color: var(--primary); font-size: 1.4rem; line-height: 1;">+</span>
-        </summary>
-        <p style="color: var(--text-muted); margin-top: 0.75rem; line-height: 1.7;">Many titles on the Poki2 network are chosen to work on filtered networks and school Chromebooks. See our <a href="/blog/unblocked-games-at-school-2026" style="color: var(--primary)">guide to unblocked games at school</a> for which ones load on most restricted connections. All Poki2 sites are served over HTTPS from Cloudflare's global CDN, which gives them a better chance of being accessible than older gaming portals — but whether a specific site is reachable still depends on your network's filter. Play responsibly and follow your school or workplace rules.</p>
-      </details>
-
+    <div style="max-width:820px;margin:2rem auto 0;display:flex;flex-direction:column;gap:1.25rem">
+      <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem" open><summary style="font-weight:700;font-size:1.05rem;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">Are all games on Poki2 completely free?<span class="faq-toggle" style="color:var(--primary);font-size:1.4rem;line-height:1">+</span></summary><p style="color:var(--text-muted);margin-top:.75rem;line-height:1.7">Every game across the entire Poki2 network is free to play with no purchase required. The sites are supported by display advertising (powered by Google AdSense), which keeps everything free for players. There are no premium tiers, no paywalled games, and no subscription fees.</p></details>
+      <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem"><summary style="font-weight:700;font-size:1.05rem;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">How does Poki2 review and curate games?<span class="faq-toggle" style="color:var(--primary);font-size:1.4rem;line-height:1">+</span></summary><p style="color:var(--text-muted);margin-top:.75rem;line-height:1.7">Poki2 reviews each game before listing it. We check load speed, control quality, browser compatibility, and whether the game fits the target audience.</p></details>
+      <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem"><summary style="font-weight:700;font-size:1.05rem;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">Do I need to create an account to play?<span class="faq-toggle" style="color:var(--primary);font-size:1.4rem;line-height:1">+</span></summary><p style="color:var(--text-muted);margin-top:.75rem;line-height:1.7">No account is required to play any game on the Poki2 network. Some games save progress locally in your browser; no sign-in is ever required.</p></details>
+      <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem"><summary style="font-weight:700;font-size:1.05rem;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">Do the games work on mobile and tablet?<span class="faq-toggle" style="color:var(--primary);font-size:1.4rem;line-height:1">+</span></summary><p style="color:var(--text-muted);margin-top:.75rem;line-height:1.7">Most games work on desktop and mobile browsers. Games that require precise keyboard input are better suited to desktop; each game page notes the recommended platform.</p></details>
+      <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem"><summary style="font-weight:700;font-size:1.05rem;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">Should I play free browser games at school or work?<span class="faq-toggle" style="color:var(--primary);font-size:1.4rem;line-height:1">+</span></summary><p style="color:var(--text-muted);margin-top:.75rem;line-height:1.7">Many titles work on filtered networks and school Chromebooks. See our <a href="/blog/unblocked-games-at-school-2026">guide to unblocked games at school</a>, and follow your school or workplace rules.</p></details>
     </div>
   </div>
 </section>
 
-<!-- content rev 2026-11-06: genre-hub rewrite + removed redundant about/trust/nav
-     block (legal/utility + genre links now live only in the global footer) -->
-<p style="text-align:center;color:var(--text-muted);max-width:640px;margin:0 auto 1rem;line-height:1.7">Poki2 is an independent free-games portal. Every title is manually reviewed, free to play, requires no account, and runs on desktop, tablet, and mobile.</p>
+<p style="text-align:center;color:var(--text-muted);max-width:640px;margin:0 auto 1rem;line-height:1.7">Poki2 is an independent free-games portal. Every title is free to play, requires no account, and runs on desktop, tablet, and mobile.</p>
 
-
+<script>
+const I18N_KEYS=["themeDay","themeNight","navGames","navGuides","navCategories","navSites","search","fav","heroEyebrow","heroTitleA","heroTitleB","heroDesc","heroBrowse","heroRandom","trust1","trust2","trust3","featureMeta","guideBadge","trendTitle","trendDesc","guideTitle","guideDesc","guideRules","guideLevels","guideHard","guideNote","g2048Rules","g2048Levels","g2048Hard","gGdRules","gGdLevels","gGdHard","gSsRules","gSsLevels","gSsHard","favTitle","favDesc","favEmptyTitle","favEmptyDesc","netTitle","netDesc","netApexDesc","netPlayDesc","netAzDesc","open","count","noMatch","favAdd","favRemove","footerDesc","footerContact","footerBadge1","footerBadge2","footerBadge3","footerExplore","footerPolicies","footerAdvertising","fTrending","fGuides","fCategories","fFavorites","fSites","fAbout","fContact","fPrivacy","fTerms","fDmca","fAdDesc","fAdLink1","fAdLink2","fAdLink3","fAdNote","fRights","fIndependent","fContactShort","fCookie","langLabel","genre.puzzle","genre.endlessrunner","genre.idleclicker","genre.clicker","genre.skillplatformer","genre.racing","genre.racingdriving","genre.multiplayerfps","genre.sports","genre.arcade","genre.rhythmplatformer","genre.multiplayerracing","genre.iomultiplayer","genre.2player","genre.casual","browseGenres","genreEyebrow","genreIntro","gPuzzleTitle","gPuzzleDesc","gRhythmTitle","gRhythmDesc","gIoTitle","gIoDesc","gRunnerTitle","gRunnerDesc","gRacingTitle","gRacingDesc","gIdleTitle","gIdleDesc","navHome","navBlog","footerPages","footerGames","funderstand","fguidePreview","fnetwork","fnote","fnoteReady"];
+const I18N={"en":["DAY","NIGHT","Games","Guides","Categories","Sites","Search games…","Favorites","Free browser games · no download","Free Browser Games — Play Geometry Dash, 2048","& More Online","Curated HTML5 games you can play right now. Learn the rules, read the level, break the hard part — then hit play. Works on desktop and mobile, no account required.","Browse games →","Surprise me","No download","No sign-up","Favorites saved on this device","Endless Runner · 1 player","GUIDE","Popular free browser games right now","Geometry Dash, 2048, Shell Shockers and more — real games from the Poki2 catalogue. Tap ♥ to save, no login.","Game guides: rules, levels and hard parts","Start with a sourced Geometry Dash guide; more titles are being prepared.","Rules","Levels","Hard parts","Structure preview — final text is compiled from Google sources at build time.","Slide tiles so equal numbers merge; reach the 2048 tile.","No fixed levels — the board tightens as high tiles accumulate.","Keep the largest tile in one corner; avoid splitting the top row.","One-tap rhythm jumping; a collision restarts the attempt.","Official levels introduce new icons and mechanic combinations.","Learn the beat before reacting; practise short sections first.","Browser FPS with egg weapons; quick rounds, instant respawn.","Maps rotate rather than levels; each map changes sightlines.","Reload behind cover; pre-aim common lanes before peeking.","Your favorites","Saved locally on this device. No account, no sync.","Nothing saved yet","Tap the ♥ on any game card. It stays here after a refresh.","One network, three sites","The only page hosts after the downline.","Editorial hub · deep guides with rules, level reading and difficulty breakdown.","Playable catalogue · keeps its current games, unified with the main site.","A–Z directory · quick pick, difficulty notes, no login.","Open →","{n} of {m} games","No games match that filter.","Add favorite","Remove favorite","Free browser games, explained. Play instantly, learn the rules, read the level, and break the hard part — no download, no sign-up.","Questions, corrections or game suggestions?","Ad-supported","No sign-up","Independent editorial","Explore","Policies","Advertising","Trending games","Game guides","Categories","Your favorites","Our sites","About Poki2","Contact us","Privacy & cookies","Terms of use","DMCA / copyright","Poki2 stays free with advertising. We use Google AdSense and third-party cookies to keep games and guides available.","How ads & cookies work →","Manage ad settings →","How Google uses data →","Advertising never changes our game rankings or guide conclusions.","© 2026 Poki2. All rights reserved.","Independent editorial team","Contact","Cookie & Ad Policy","Language","Puzzle","Endless Runner","Idle / Clicker","Clicker","Skill / Platformer","Racing","Racing & Driving","Multiplayer FPS","Sports","Arcade","Rhythm Platformer","Multiplayer Racing","IO Multiplayer","2 Player","Casual","Browse free games by genre","POPULAR RIGHT NOW","Six quick ways into the Poki2 catalogue — pick a genre, then open a game.","Puzzle & merge games: 2048, Tetris, 2048 Drop","Match, stack and merge numbers or blocks. Short rounds, clear goals, instant restart.","Rhythm & skill games: Geometry Dash, Stickman Hook","One-tap timing games built around memorising short, hard sections.",".IO & multiplayer games: Slither.io, Shell Shockers, Smash Karts","Shared arenas, short rounds and a new lobby in seconds — no download, no account.","Endless runner games: Subway Surfers, Run 3, Slope","Lane dodges, tunnel jumps and downhill runs where the only goal is one more try.","Racing & driving games: Drift Hunters, American Truck Driving","Drift, stunt and long-haul driving with simple controls and instant restarts.","Idle & clicker games: Cookie Clicker, Astro Robot Clicker","Click, upgrade, let it run — progress keeps stacking while you play.","Home","Blog","Pages","Games","Understand a game before you play","Three blocks: rules, level reading, hard parts","The only page hosts after the downline","Preview — source verification pending.","Compiled from verified sources."],"de":["TAG","NACHT","Spiele","Anleitungen","Kategorien","Seiten","Spiele suchen…","Favoriten","Kostenlose Browserspiele · kein Download","Kostenlose Browser-Spiele — Spiele Geometry Dash, 2048","und mehr online","Kuratierte HTML5-Spiele, die du sofort spielen kannst. Lerne die Regeln, verstehe das Level, knacke die schwierige Stelle – und spiel los. Auf Desktop und Mobil, ohne Konto.","Spiele entdecken →","Überrasch mich","Kein Download","Keine Anmeldung","Favoriten bleiben auf diesem Gerät","Endlosläufer · 1 Spieler","ANLEITUNG","Beliebte Browserspiele gerade jetzt","Geometry Dash, 2048, Shell Shockers und mehr — echte Spiele aus dem Poki2-Katalog. Tippe auf ♥ zum Speichern, ohne Login.","Spielanleitungen: Regeln, Level und schwierige Stellen","Beginne mit einem quellenbasierten Geometry-Dash-Guide; weitere Titel folgen.","Regeln","Level","Schwierig","Strukturvorschau – finaler Text wird zur Build-Zeit aus Google-Quellen kompiliert.","Kacheln verschieben, gleiche Zahlen verschmelzen und die 2048-Kachel erreichen.","Keine festen Level – das Brett wird mit hohen Kacheln enger.","Größte Kachel in einer Ecke halten; die oberste Reihe nicht teilen.","Rhythmische Sprünge mit einem Tipp; nach einem Aufprall beginnt der Versuch neu.","Offizielle Level führen neue Icons und Mechanik-Kombinationen ein.","Erst den Takt lernen, dann reagieren; kurze Abschnitte üben.","Browser-FPS mit Eierwaffen; kurze Runden, sofortiger Respawn.","Karten wechseln statt Level; jede Karte verändert die Sichtlinien.","Hinter Deckung nachladen; bekannte Gassen vor dem Blick anvisieren.","Deine Favoriten","Lokal auf diesem Gerät gespeichert. Kein Konto, keine Synchronisierung.","Noch nichts gespeichert","Tippe auf ♥ auf einer Spielkarte. Es bleibt nach dem Aktualisieren erhalten.","Ein Netzwerk, drei Seiten","Die einzigen Page-Hosts nach der Abschaltung.","Redaktioneller Hub · ausführliche Anleitungen mit Regeln, Levellesen und Schwierigkeitsanalyse.","Spielkatalog · behält die aktuellen Spiele, einheitlich mit der Hauptseite.","A–Z-Verzeichnis · schnelle Auswahl, Schwierigkeitshinweise, ohne Login.","Öffnen →","{n} von {m} Spielen","Keine Spiele passen zu diesem Filter.","Favorit hinzufügen","Favorit entfernen","Kostenlose Browserspiele, erklärt. Sofort spielen, Regeln lernen, Level verstehen, schwierige Stellen knacken – ohne Download und Anmeldung.","Fragen, Korrekturen oder Spielvorschläge?","Werbefinanziert","Keine Anmeldung","Unabhängige Redaktion","Entdecken","Richtlinien","Werbung","Beliebte Spiele","Spielanleitungen","Kategorien","Deine Favoriten","Unsere Seiten","Über Poki2","Kontakt","Datenschutz & Cookies","Nutzungsbedingungen","DMCA / Urheberrecht","Poki2 bleibt dank Werbung kostenlos. Wir nutzen Google AdSense und Cookies Dritter, damit Spiele und Anleitungen verfügbar bleiben.","So funktionieren Werbung & Cookies →","Anzeigeneinstellungen →","Wie Google Daten nutzt →","Werbung verändert weder unsere Spieleranklisten noch unsere Anleitungsaussagen.","© 2026 Poki2. Alle Rechte vorbehalten.","Unabhängige Redaktion","Kontakt","Cookie- & Werberichtlinie","Sprache","Puzzle","Endlosläufer","Idle / Klicker","Klicker","Geschicklichkeit / Plattform","Rennen","Rennen & Fahren","Multiplayer-FPS","Sport","Arcade","Rhythmus-Plattform","Multiplayer-Rennen","IO-Multiplayer","2 Spieler","Casual","Spiele nach Genre entdecken","GERADE BELIEBT","Sechs schnelle Wege in den Poki2-Katalog – wähle ein Genre und starte ein Spiel.","Puzzle- & Merge-Spiele: 2048, Tetris, 2048 Drop","Zahlen oder Blöcke abgleichen, stapeln und verschmelzen. Kurze Runden, klare Ziele, sofortiger Neustart.","Rhythmus- & Geschicklichkeitsspiele: Geometry Dash, Stickman Hook","Spiele mit einem Tipp, bei denen kurze schwere Passagen auswendig gelernt werden.",".IO- & Multiplayer-Spiele: Slither.io, Shell Shockers, Smash Karts","Gemeinsame Arenen, kurze Runden und in Sekunden ein neues Spiel – ohne Download und Konto.","Endlosläufer: Subway Surfers, Run 3, Slope","Spuren ausweichen, durch Tunnel springen und bergab rennen – das Ziel ist immer noch eine Runde.","Renn- & Fahrsspiele: Drift Hunters, American Truck Driving","Driften, Stunts und lange Fahrten mit einfacher Steuerung und sofortigem Neustart.","Idle- & Klicker-Spiele: Cookie Clicker, Astro Robot Clicker","Klicken, aufrüsten, laufen lassen – der Fortschritt wächst weiter.","Startseite","Blog","Seiten","Spiele","Verstehe ein Spiel, bevor du spielst","Drei Blöcke: Regeln, Level, schwierige Stellen","Die einzigen Seiten-Hosts nach der Abschaltung","Vorschau — Quellenprüfung steht noch aus.","Aus verifizierten Quellen kompiliert."],"fr":["JOUR","NUIT","Jeux","Guides","Catégories","Sites","Rechercher des jeux…","Favoris","Jeux navigateur gratuits · sans téléchargement","Jeux navigateur gratuits — Jouez à Geometry Dash, 2048","et bien plus en ligne","Des jeux HTML5 sélectionnés, jouables immédiatement. Apprenez les règles, lisez le niveau, percez la difficulté — puis jouez. Sur ordinateur et mobile, sans compte.","Voir les jeux →","Surprenez-moi","Sans téléchargement","Sans inscription","Favoris enregistrés sur cet appareil","Course sans fin · 1 joueur","GUIDE","Jeux navigateur gratuits populaires en ce moment","Geometry Dash, 2048, Shell Shockers et plus — vrais jeux du catalogue Poki2. Touchez ♥ pour enregistrer, sans connexion.","Guides de jeu : règles, niveaux et points difficiles","Commencez par un guide Geometry Dash avec sources vérifiées ; d’autres titres suivront.","Règles","Niveaux","Difficultés","Aperçu de la structure — le texte final est compilé à la construction à partir de sources Google.","Faites glisser les tuiles pour fusionner les nombres égaux et atteindre 2048.","Pas de niveaux fixes — le plateau se resserre à mesure que les tuiles hautes s’accumulent.","Gardez la plus grande tuile dans un coin ; évitez de couper la première ligne.","Sauts rythmés d’un seul geste ; une collision relance la tentative.","Les niveaux officiels introduisent de nouveaux styles et combinaisons de mécaniques.","Apprenez le rythme avant de réagir ; travaillez d’abord de courtes sections.","FPS navigateur avec armes à œufs ; parties rapides, réapparition immédiate.","Les cartes tournent au lieu des niveaux ; chaque carte change les lignes de vue.","Rechargez à couvert ; prévisez les couloirs fréquents avant de vous montrer.","Vos favoris","Enregistrés localement sur cet appareil. Aucun compte, aucune synchronisation.","Rien d’enregistré","Touchez ♥ sur une carte de jeu. Le favori reste après actualisation.","Un réseau, trois sites","Les seuls hébergeurs de pages après la mise hors service.","Hub éditorial · guides approfondis avec règles, lecture des niveaux et analyse de difficulté.","Catalogue jouable · conserve ses jeux actuels, aligné sur le site principal.","Annuaire A–Z · choix rapide, notes de difficulté, sans connexion.","Ouvrir →","{n} sur {m} jeux","Aucun jeu ne correspond à ce filtre.","Ajouter aux favoris","Retirer des favoris","Jeux navigateur gratuits, expliqués. Jouez tout de suite, apprenez les règles, lisez le niveau, percez la difficulté — sans téléchargement ni inscription.","Questions, corrections ou suggestions de jeux ?","Financé par la publicité","Sans inscription","Rédaction indépendante","Explorer","Politiques","Publicité","Jeux tendance","Guides de jeu","Catégories","Vos favoris","Nos sites","À propos de Poki2","Nous contacter","Confidentialité et cookies","Conditions d’utilisation","DMCA / droits d’auteur","Poki2 reste gratuit grâce à la publicité. Nous utilisons Google AdSense et des cookies tiers pour maintenir les jeux et les guides disponibles.","Comment fonctionnent publicité et cookies →","Gérer les paramètres publicitaires →","Comment Google utilise les données →","La publicité ne modifie jamais nos classements de jeux ni nos conclusions éditoriales.","© 2026 Poki2. Tous droits réservés.","Rédaction indépendante","Contact","Politique cookies et publicité","Langue","Puzzle","Course sans fin","Idle / Clic","Clic","Agilité / Plateforme","Course","Course et conduite","FPS multijoueur","Sport","Arcade","Plateforme rythmée","Course multijoueur","Multijoueur IO","2 joueurs","Décontracté","Parcourir les jeux par genre","POPULAIRE EN CE MOMENT","Six façons rapides d’entrer dans le catalogue Poki2 — choisissez un genre, puis ouvrez un jeu.","Jeux de puzzle et de fusion : 2048, Tetris, 2048 Drop","Associez, empilez et fusionnez nombres ou blocs. Parties courtes, objectifs clairs, redémarrage immédiat.","Jeux de rythme et d’adresse : Geometry Dash, Stickman Hook","Des jeux d’un seul geste où l’on mémorise de courts passages difficiles.","Jeux .IO et multijoueur : Slither.io, Shell Shockers, Smash Karts","Arènes partagées, parties courtes et une nouvelle salle en quelques secondes — sans téléchargement ni compte.","Jeux de course sans fin : Subway Surfers, Run 3, Slope","Esquives sur les voies, sauts dans les tunnels et descentes : un seul objectif, rejouer.","Jeux de course et de conduite : Drift Hunters, American Truck Driving","Dérives, cascades et longs trajets avec des commandes simples et un redémarrage immédiat.","Jeux idle et clicker : Cookie Clicker, Astro Robot Clicker","Cliquez, améliorez, laissez tourner — la progression continue pendant que vous jouez.","Accueil","Blog","Pages","Jeux","Comprenez le jeu avant de jouer","Trois blocs : règles, niveau, points difficiles","Les seuls hébergeurs de pages après la fermeture","Aperçu — vérification des sources en attente.","Compilé à partir de sources vérifiées."],"it":["GIORNO","NOTTE","Giochi","Guide","Categorie","Siti","Cerca giochi…","Preferiti","Giochi browser gratuiti · senza download","Giochi browser gratuiti — Gioca a Geometry Dash, 2048","e molto altro online","Giochi HTML5 selezionati, giocabili subito. Impara le regole, leggi il livello, supera il punto difficile — e gioca. Su desktop e mobile, senza account.","Esplora i giochi →","Sorprendimi","Nessun download","Nessuna registrazione","Preferiti salvati su questo dispositivo","Corse senza fine · 1 giocatore","GUIDA","Giochi browser gratuiti popolari ora","Geometry Dash, 2048, Shell Shockers e altri — giochi reali del catalogo Poki2. Tocca ♥ per salvare, senza login.","Guide ai giochi: regole, livelli e punti difficili","Inizia con una guida a Geometry Dash basata su fonti verificate; altri titoli sono in preparazione.","Regole","Livelli","Punti difficili","Anteprima della struttura — il testo finale viene compilato in fase di build da fonti Google.","Scorri le tessere per unire i numeri uguali e raggiungere 2048.","Nessun livello fisso — la griglia si stringe con le tessere alte.","Tieni la tessera più grande in un angolo; non dividere la riga superiore.","Salti ritmici con un tocco; una collisione riavvia il tentativo.","I livelli ufficiali introducono nuove icone e combinazioni di meccaniche.","Impara il ritmo prima di reagire; esercitati su sezioni brevi.","FPS browser con armi a uova; round brevi, respawn immediato.","Le mappe ruotano invece dei livelli; ogni mappa cambia le linee di vista.","Ricarica dietro copertura; pre-mira le corsie comuni prima di sbirciare.","I tuoi preferiti","Salvati localmente su questo dispositivo. Nessun account, nessuna sincronizzazione.","Ancora nulla","Tocca ♥ su una scheda gioco. Resterà dopo l’aggiornamento.","Una rete, tre siti","I soli host di pagina dopo la disattivazione.","Hub editoriale · guide approfondite con regole, lettura dei livelli e analisi della difficoltà.","Catalogo giocabile · mantiene i giochi attuali, design unificato con il sito principale.","Directory A–Z · scelta rapida, note di difficoltà, senza login.","Apri →","{n} di {m} giochi","Nessun gioco corrisponde a questo filtro.","Aggiungi ai preferiti","Rimuovi dai preferiti","Giochi browser gratuiti, spiegati. Gioca subito, impara le regole, leggi il livello, supera il punto difficile — senza download né registrazione.","Domande, correzioni o suggerimenti di giochi?","Supportato da annunci","Nessuna registrazione","Redazione indipendente","Esplora","Politiche","Pubblicità","Giochi in tendenza","Guide ai giochi","Categorie","I tuoi preferiti","I nostri siti","Informazioni su Poki2","Contattaci","Privacy e cookie","Termini d’uso","DMCA / copyright","Poki2 resta gratuito grazie alla pubblicità. Usiamo Google AdSense e cookie di terze parti per mantenere giochi e guide disponibili.","Come funzionano annunci e cookie →","Gestisci le impostazioni pubblicitarie →","Come Google usa i dati →","La pubblicità non modifica mai le nostre classifiche di giochi né le conclusioni delle guide.","© 2026 Poki2. Tutti i diritti riservati.","Redazione indipendente","Contatti","Politica cookie e pubblicità","Lingua","Puzzle","Corsa senza fine","Idle / Click","Click","Abilità / Piattaforma","Corse","Corse e guida","FPS multiplayer","Sport","Arcade","Piattaforma ritmica","Corse multiplayer","IO multiplayer","2 giocatori","Casual","Esplora i giochi per genere","POPOLARI ORA","Sei modi rapidi per entrare nel catalogo Poki2 — scegli un genere e apri un gioco.","Giochi puzzle e merge: 2048, Tetris, 2048 Drop","Abbina, impila e unisci numeri o blocchi. Partite brevi, obiettivi chiari, riavvio immediato.","Giochi di ritmo e abilità: Geometry Dash, Stickman Hook","Giochi a un tocco basati sul memorizzare sezioni brevi e difficili.","Giochi .IO e multiplayer: Slither.io, Shell Shockers, Smash Karts","Arene condivise, partite brevi e una nuova stanza in pochi secondi — senza download né account.","Giochi endless runner: Subway Surfers, Run 3, Slope","Schivate sulle corsie, salti nei tunnel e discese: un solo obiettivo, provarci ancora.","Giochi di corse e guida: Drift Hunters, American Truck Driving","Derapate, acrobazie e lunghi tragitti con comandi semplici e riavvio immediato.","Giochi idle e clicker: Cookie Clicker, Astro Robot Clicker","Clicca, potenzia, lascia andare — i progressi continuano mentre giochi.","Home","Blog","Pagine","Giochi","Capisci il gioco prima di giocare","Tre blocchi: regole, livello, punti difficili","Gli unici host di pagine dopo la disattivazione","Anteprima — verifica delle fonti in attesa.","Compilato da fonti verificate."],"ja":["昼","夜","ゲーム","ガイド","カテゴリ","サイト","ゲームを検索…","お気に入り","無料ブラウザゲーム・ダウンロード不要","無料ブラウザゲーム — Geometry Dash、2048 をプレイ","など、もっとオンラインで","今すぐ遊べる厳選HTML5ゲーム。ルールを学び、レベルを読み、難所を攻略してからプレイ。PCもモバイルも、アカウント不要。","ゲームを見る →","おまかせ","ダウンロード不要","登録不要","お気に入りはこの端末に保存","無限ランナー · 1人プレイ","ガイド","いま人気の無料ブラウザゲーム","Geometry Dash、2048、Shell Shockers ほか、Poki2 カタログの実ゲームです。♥で保存、ログイン不要。","ゲームガイド：ルール、レベル、難所","情報源を確認したGeometry Dashガイドから始めましょう。他のタイトルも準備中です。","ルール","レベル","難所","構成プレビューです。最終文はビルド時にGoogleの情報源から編集します。","同じ数字のタイルをスライドして合成し、2048を目指します。","固定レベルはありません。大きなタイルが増えるほど盤面が狭くなります。","最大タイルを一角に固定し、最上段を分断しないでください。","ワンタップのリズムジャンプ。衝突するとやり直しです。","公式レベルで新しいアイコンと仕組みの組み合わせが登場します。","反応より先にビートを覚え、短い区間から練習します。","卵武器で戦うブラウザFPS。短いラウンドと即リスポーン。","レベルではなくマップが切り替わり、マップごとに視線が変わります。","遮蔽物の裏でリロードし、露出前に定番レーンを狙います。","お気に入り","この端末にローカル保存。アカウントも同期もありません。","まだ保存されていません","ゲームカードの♥をタップしてください。更新後も残ります。","1ネットワーク、3サイト","閉鎖後に残る唯一のページホストです。","編集ハブ・ルール、レベル解読、難易度分析の詳細ガイド。","プレイ可能なカタログ・既存ゲームはそのまま、デザインはメインサイトと統一。","A–Zディレクトリ・素早い選択、難易度メモ、ログイン不要。","開く →","{m}件中{n}件","条件に一致するゲームがありません。","お気に入りに追加","お気に入りを解除","無料ブラウザゲームを解説。すぐ遊び、ルールを学び、レベルを読み、難所を攻略。ダウンロードも登録も不要。","質問、修正依頼、ゲーム提案はこちら。","広告サポート","登録不要","独立編集","探す","ポリシー","広告","人気ゲーム","ゲームガイド","カテゴリ","お気に入り","サイト一覧","Poki2について","お問い合わせ","プライバシーとCookie","利用規約","DMCA / 著作権","Poki2は広告で無料を維持しています。ゲームとガイドを提供するためGoogle AdSenseと第三者Cookieを使用します。","広告とCookieの仕組み →","広告設定を管理 →","Googleのデータ利用 →","広告はゲーム順位やガイドの結論に影響しません。","© 2026 Poki2. All rights reserved.","独立編集チーム","お問い合わせ","Cookieと広告ポリシー","言語","パズル","無限ランナー","アイドル／クリック","クリック","テクニック／プラットフォーム","レース","レース＆ドライブ","マルチFPS","スポーツ","アーケード","リズムプラットフォーム","マルチレース","IOマルチ","2人プレイ","カジュアル","ジャンル別に無料ゲームを探す","いま人気","Poki2カタログへの6つの近道。ジャンルを選んでゲームを開きましょう。","パズル・合成ゲーム：2048、Tetris、2048 Drop","数字やブロックを揃えて重ね、合成します。短いラウンド、明確な目標、即リスタート。","リズム・テクニックゲーム：Geometry Dash、Stickman Hook","ワンタップで短い難所を覚えるタイプのゲームです。",".IO・マルチプレイゲーム：Slither.io、Shell Shockers、Smash Karts","共有アリーナ、短い対戦、数秒で新しい部屋。ダウンロードもアカウントも不要。","無限ランナー：Subway Surfers、Run 3、Slope","レーン回避、トンネルジャンプ、下り坂。目標は「もう一度」だけです。","レース・ドライブゲーム：Drift Hunters、American Truck Driving","ドリフト、スタント、長距離走行。操作は簡単、リスタートもすぐ。","アイドル・クリックゲーム：Cookie Clicker、Astro Robot Clicker","クリックして強化し、あとは放置。プレイ中も成果が積み上がります。","ホーム","ブログ","ページ","ゲーム","遊ぶ前にゲームを理解する","3つのブロック：ルール、レベル、難所","停止後の唯一のページホスト","プレビュー — 情報源の確認はこれからです。","検証済みの情報源から編集されています。"],"ru":["ДЕНЬ","НОЧЬ","Игры","Руководства","Категории","Сайты","Поиск игр…","Избранное","Бесплатные браузерные игры · без загрузки","Бесплатные браузерные игры — играйте в Geometry Dash, 2048","и другие онлайн","Подборка HTML5-игр, в которые можно играть сразу. Изучите правила, прочитайте уровень, взломайте сложный момент — и играйте. На ПК и мобильном, без аккаунта.","Смотреть игры →","Удивите меня","Без загрузки","Без регистрации","Избранное сохраняется на устройстве","Бесконечный раннер · 1 игрок","ГАЙД","Популярные браузерные игры сейчас","Geometry Dash, 2048, Shell Shockers и другие — реальные игры каталога Poki2. Нажмите ♥, чтобы сохранить, без входа.","Гайды по играм: правила, уровни и сложные места","Начните с проверенного гайда по Geometry Dash; другие игры готовятся.","Правила","Уровни","Сложные места","Предпросмотр структуры — финальный текст компилируется на этапе сборки из источников Google.","Сдвигайте плитки, чтобы равные числа сливались, и соберите 2048.","Фиксированных уровней нет — поле сужается по мере роста старших плиток.","Держите самую большую плитку в углу; не разрывайте верхний ряд.","Ритмические прыжки одним касанием; столкновение начинает попытку заново.","Официальные уровни добавляют новые скины и сочетания механик.","Сначала выучите ритм, затем реагируйте; тренируйте короткие отрезки.","Браузерный FPS с яичными оружиями; быстрые раунды и мгновенный респавн.","Карты сменяются вместо уровней; каждая карта меняет линии обзора.","Перезаряжайтесь за укрытием; перед выходом прицеливайтесь в известные коридоры.","Ваше избранное","Сохраняется локально на устройстве. Без аккаунта и синхронизации.","Пока ничего нет","Нажмите ♥ на карточке игры. Список останется после обновления.","Одна сеть, три сайта","Единственные страничные хосты после отключения.","Редакционный центр · подробные гайды с правилами, разбором уровней и сложности.","Игровой каталог · текущие игры остаются, дизайн единый с основным сайтом.","Каталог A–Z · быстрый выбор, заметки о сложности, без входа.","Открыть →","{n} из {m} игр","По этому фильтру игр нет.","Добавить в избранное","Убрать из избранного","Бесплатные браузерные игры с объяснениями. Играйте сразу, изучайте правила, читайте уровень, взламывайте сложность — без загрузки и регистрации.","Вопросы, исправления или предложения игр?","На рекламе","Без регистрации","Независимая редакция","Обзор","Политики","Реклама","Популярные игры","Гайды по играм","Категории","Ваше избранное","Наши сайты","О Poki2","Контакты","Конфиденциальность и cookie","Условия использования","DMCA / авторские права","Poki2 остаётся бесплатным благодаря рекламе. Мы используем Google AdSense и сторонние cookie, чтобы игры и гайды были доступны.","Как работают реклама и cookie →","Настройки рекламы →","Как Google использует данные →","Реклама никогда не меняет наши рейтинги игр и выводы гайдов.","© 2026 Poki2. Все права защищены.","Независимая редакция","Контакты","Политика cookie и рекламы","Язык","Головоломка","Бесконечный раннер","Idle / Кликер","Кликер","Навык / Платформер","Гонки","Гонки и вождение","Мультиплеерный FPS","Спорт","Аркада","Ритм-платформер","Мультиплеерные гонки","IO-мультиплеер","2 игрока","Казуальные","Игры по жанрам","СЕЙЧАС ПОПУЛЯРНО","Шесть быстрых путей в каталог Poki2 — выберите жанр и откройте игру.","Головоломки и сливание: 2048, Tetris, 2048 Drop","Собирайте, складывайте и объединяйте цифры или блоки. Короткие раунды, ясные цели, мгновенный рестарт.","Ритм-игры и игры на навык: Geometry Dash, Stickman Hook","Игры одним касанием, где нужно запомнить короткие сложные участки.","Игры .IO и мультиплеер: Slither.io, Shell Shockers, Smash Karts","Общие арены, короткие раунды и новая комната за секунды — без загрузки и аккаунта.","Бесконечные раннеры: Subway Surfers, Run 3, Slope","Увороты по полосам, прыжки в тоннелях и спуски: цель одна — попробовать ещё раз.","Гонки и вождение: Drift Hunters, American Truck Driving","Дрифт, трюки и долгие поездки с простым управлением и мгновенным рестартом.","Idle- и кликер-игры: Cookie Clicker, Astro Robot Clicker","Кликайте, улучшайте, оставьте работать — прогресс растёт, пока вы играете.","Главная","Блог","Страницы","Игры","Поймите игру перед игрой","Три блока: правила, уровень, сложные места","Единственные страницы после отключения","Предпросмотр — проверка источников ещё не завершена.","Составлено по проверенным источникам."],"zh-Hans":["白天","夜视","游戏","攻略","分类","站点","搜索游戏…","收藏","免费网页游戏 · 无需下载","免费网页游戏 — 玩 Geometry Dash、2048","及更多在线游戏","精选 HTML5 游戏，打开即玩。先看玩法、读懂关卡、破解难点，再开始游戏。桌面和手机都可用，无需账号。","浏览游戏 →","随机试试","无需下载","无需注册","收藏保存在本机","无尽跑酷 · 单人","攻略","当下热门免费网页游戏","Geometry Dash、2048、Shell Shockers 等，Poki2 目录中的真实游戏。点 ♥ 收藏，无需登录。","游戏攻略：玩法、关卡与难点","先看已核实来源的 Geometry Dash 攻略，更多游戏正在准备中。","玩法","关卡","难点","结构示意——最终文案在编译阶段由 Google 检索来源汇编。","滑动方块，让相同数字合并，目标是合成 2048。","无固定关卡——大数字越多，棋盘越吃紧。","最大数字固定在角落，别拆散顶行。","单键节奏跳跃；碰撞后本次尝试重新开始。","官方关卡逐步引入新图标与机制组合。","先摸清节拍再反应，先练短段落。","浏览器 FPS，鸡蛋武器，回合短、复活快。","地图轮换而非关卡；每张地图视线不同。","掩体后换弹，探头前先预瞄常见通道。","我的收藏","保存在本机，不登录、不同步。","还没有收藏","点任意游戏卡片上的 ♥，刷新后仍会保留。","一个网络，三个站点","下线后仅保留的页面主机。","编辑主站 · 玩法、关卡解读与难度拆解的深度攻略。","可玩目录 · 保留现有游戏，整体设计与主站统一。","A–Z 目录 · 快速挑选、难度提示、无需登录。","打开 →","共 {m} 款，显示 {n} 款","没有符合该筛选条件的游戏。","加入收藏","取消收藏","免费网页游戏，讲清玩法。打开即玩、看懂规则、读懂关卡、破解难点——无需下载和注册。","问题、纠错或游戏推荐？","广告支持","无需注册","独立编辑","浏览","政策","广告","热门游戏","游戏攻略","分类","我的收藏","站点","关于 Poki2","联系我们","隐私与 Cookie","使用条款","DMCA / 版权","Poki2 靠广告保持免费。我们使用 Google AdSense 与第三方 Cookie，以维持游戏和攻略可用。","广告与 Cookie 说明 →","管理广告设置 →","Google 如何使用数据 →","广告不会改变我们的游戏排名或攻略结论。","© 2026 Poki2。保留所有权利。","独立编辑团队","联系","Cookie 与广告政策","语言","益智","无尽跑酷","放置／点击","点击","技巧／平台","竞速","竞速与驾驶","多人 FPS","体育","街机","节奏平台","多人竞速","IO 多人","双人","休闲","按类型浏览免费游戏","当下热门","进入 Poki2 目录的六条捷径——选一个类型，再打开一款游戏。","益智与合成游戏：2048、Tetris、2048 Drop","配对、堆叠、合并数字或方块。回合短、目标清楚、失败即重开。","节奏与技巧游戏：Geometry Dash、Stickman Hook","单键时机游戏，核心是记住一小段高难度区间。",".IO 与多人游戏：Slither.io、Shell Shockers、Smash Karts","共享竞技场、短回合、几秒进新房——无需下载和账号。","无尽跑酷游戏：Subway Surfers、Run 3、Slope","变道躲避、隧道跳跃、下坡冲刺，目标只有一个：再来一次。","竞速与驾驶游戏：Drift Hunters、American Truck Driving","漂移、特技和长途驾驶，操作简单，重开即时。","放置与点击游戏：Cookie Clicker、Astro Robot Clicker","点击、升级、放着运行——游玩过程中进度持续累积。","首页","博客","页面","游戏","先读懂游戏，再开始玩","三块结构：玩法、关卡、难点","下线后仅存的页面主机","预览——来源核实尚未完成。","已根据核实来源编译。"],"zh-Hant":["白天","夜視","遊戲","攻略","分類","網站","搜尋遊戲…","收藏","免費網頁遊戲 · 無需下載","免費網頁遊戲 — 玩 Geometry Dash、2048","及更多線上遊戲","精選 HTML5 遊戲，開啟即玩。先看玩法、讀懂關卡、破解難點，再開始遊戲。桌面與手機皆可用，無需帳號。","瀏覽遊戲 →","隨機試試","無需下載","無需註冊","收藏保存在本機","無盡跑酷 · 單人","攻略","當下熱門免費網頁遊戲","Geometry Dash、2048、Shell Shockers 等，Poki2 目錄中的真實遊戲。點 ♥ 收藏，無需登入。","遊戲攻略：玩法、關卡與難點","先看已核實來源的 Geometry Dash 攻略，更多遊戲正在準備中。","玩法","關卡","難點","結構示意——最終文案在編譯階段由 Google 檢索來源彙編。","滑動方塊，讓相同數字合併，目標是合成 2048。","無固定關卡——大數字越多，棋盤越吃緊。","最大數字固定在角落，別拆散頂行。","單鍵節奏跳躍；碰撞後本次嘗試重新開始。","官方關卡逐步引入新圖示與機制組合。","先摸清節拍再反應，先練短段落。","瀏覽器 FPS，雞蛋武器，回合短、復活快。","地圖輪替而非關卡；每張地圖視線不同。","掩體後換彈，探頭前先預瞄常見通道。","我的收藏","保存在本機，不登入、不同步。","還沒有收藏","點任意遊戲卡片上的 ♥，重新整理後仍會保留。","一個網路，三個網站","下線後僅保留的頁面主機。","編輯主站 · 玩法、關卡解讀與難度拆解的深度攻略。","可玩目錄 · 保留現有遊戲，整體設計與主站統一。","A–Z 目錄 · 快速挑選、難度提示、無需登入。","開啟 →","共 {m} 款，顯示 {n} 款","沒有符合該篩選條件的遊戲。","加入收藏","取消收藏","免費網頁遊戲，講清玩法。開啟即玩、看懂規則、讀懂關卡、破解難點——無需下載和註冊。","問題、糾正或遊戲推薦？","廣告支援","無需註冊","獨立編輯","瀏覽","政策","廣告","熱門遊戲","遊戲攻略","分類","我的收藏","網站","關於 Poki2","聯絡我們","私隱與 Cookie","使用條款","DMCA / 版權","Poki2 靠廣告保持免費。我們使用 Google AdSense 與第三方 Cookie，以維持遊戲和攻略可用。","廣告與 Cookie 說明 →","管理廣告設定 →","Google 如何使用資料 →","廣告不會改變我們的遊戲排名或攻略結論。","© 2026 Poki2。版權所有。","獨立編輯團隊","聯絡","Cookie 與廣告政策","語言","益智","無盡跑酷","放置／點擊","點擊","技巧／平台","競速","競速與駕駛","多人 FPS","體育","街機","節奏平台","多人競速","IO 多人","雙人","休閒","依類型瀏覽免費遊戲","當下熱門","進入 Poki2 目錄的六條捷徑——選一個類型，再開啟一款遊戲。","益智與合成遊戲：2048、Tetris、2048 Drop","配對、堆疊、合併數字或方塊。回合短、目標清楚、失敗即重開。","節奏與技巧遊戲：Geometry Dash、Stickman Hook","單鍵時機遊戲，核心是記住一小段高難度區間。",".IO 與多人遊戲：Slither.io、Shell Shockers、Smash Karts","共享競技場、短回合、幾秒進新房——無需下載與帳號。","無盡跑酷遊戲：Subway Surfers、Run 3、Slope","變道閃避、隧道跳躍、下坡衝刺，目標只有一個：再來一次。","競速與駕駛遊戲：Drift Hunters、American Truck Driving","漂移、特技和長途駕駛，操作簡單，重開即時。","放置與點擊遊戲：Cookie Clicker、Astro Robot Clicker","點擊、升級、放著運行——遊玩過程中進度持續累積。","首頁","部落格","頁面","遊戲","先讀懂遊戲，再開始玩","三塊結構：玩法、關卡、難點","下線後僅存的頁面主機","預覽——來源核實尚未完成。","已根據核實來源編譯。"]};
+const I18N_MAP=Object.fromEntries(I18N_KEYS.map((k,i)=>[k,Object.fromEntries(Object.keys(I18N).map(l=>[l,I18N[l][i]]))]));
+const LANG_KEY='poki2_lang', THEME_KEY='poki2_theme';
+let lang='en';
+function t(k){return (I18N_MAP[k]&&I18N_MAP[k][lang])||(I18N_MAP[k]&&I18N_MAP[k].en)||k;}
+function genreSlug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'');}
+function genreName(s){const k='genre.'+genreSlug(s);return t(k)===k?s:t(k);}
+function setTheme(mode){mode=mode==='light'?'light':'dark';document.documentElement.dataset.theme=mode;try{localStorage.setItem(THEME_KEY,mode)}catch(e){}document.querySelectorAll('.poki2-theme button').forEach(b=>{const on=b.dataset.theme===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});}
+document.querySelectorAll('.poki2-theme button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
+try{setTheme(localStorage.getItem(THEME_KEY)||'dark')}catch(e){setTheme('dark')}
+try{var qlang=new URLSearchParams(location.search).get('lang');lang=(qlang&&I18N[qlang])?qlang:(localStorage.getItem(LANG_KEY)||'en')}catch(e){}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(v!==el.dataset.i18n)el.textContent=v;});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));document.querySelectorAll('.poki2-lang').forEach(s=>s.value=lang);renderChips();renderFavs();updateResults();}
+document.querySelectorAll('.poki2-lang').forEach(s=>{const onLang=e=>{lang=I18N[e.target.value]?e.target.value:'en';try{localStorage.setItem(LANG_KEY,lang)}catch(err){}applyLang();};s.addEventListener('change',onLang);s.addEventListener('input',onLang);});
+const favKey=slug=>'fav_'+slug;
+const getFav=slug=>{try{return localStorage.getItem(favKey(slug))==='1'}catch(e){return false}};
+const setFav=(slug,on)=>{try{localStorage.setItem(favKey(slug),on?'1':'0')}catch(e){}};
+const slugFromHref=href=>{let m=href.match(/\/game\/[^\/]+\/([^\/]+)\//);if(!m)m=href.match(/\/fgame\/([^\/]+)/);return m?m[1]:'';};
+const cards=[...document.querySelectorAll('.featured-grid .featured-card')].map(a=>({a,slug:slugFromHref(a.getAttribute('href')||''),title:(a.querySelector('.featured-card-label')||{}).textContent||'',genre:(a.querySelector('.featured-card-src')||{}).textContent||''})).filter(x=>x.slug);
+const cardMap=new Map(cards.map(x=>[x.slug,x]));
+cards.forEach(x=>{const wrap=document.createElement('div');wrap.className='hp-card';wrap.dataset.genre=x.genre;x.a.parentNode.insertBefore(wrap,x.a);wrap.appendChild(x.a);if(x.a.dataset.guide==='true'){const guide=document.createElement('span');guide.className='hp-guide';guide.dataset.i18n='guideBadge';guide.textContent=t('guideBadge');wrap.appendChild(guide);}const heart=document.createElement('button');heart.className='hp-heart'+(getFav(x.slug)?' on':'');heart.type='button';heart.dataset.slug=x.slug;heart.setAttribute('aria-label',getFav(x.slug)?t('favRemove'):t('favAdd'));heart.textContent='♥';wrap.appendChild(heart);});
+document.addEventListener('click',e=>{const b=e.target.closest('.hp-heart');if(!b)return;e.preventDefault();const slug=b.dataset.slug,on=!getFav(slug);setFav(slug,on);document.querySelectorAll('.hp-heart[data-slug="'+slug+'"]').forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-label',on?t('favRemove'):t('favAdd'));});renderFavs();});
+document.addEventListener('click',e=>{const rm=e.target.closest('.fav-item-rm');if(!rm)return;e.preventDefault();const slug=rm.dataset.rm;setFav(slug,false);document.querySelectorAll('.hp-heart[data-slug="'+slug+'"]').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-label',t('favAdd'));});renderFavs();});
+let activeGenre='All';
+function renderChips(){const box=document.getElementById('homeChips');if(!box)return;const genres=['All',...new Set(cards.map(x=>x.genre))];box.innerHTML=genres.map(g=>'<button class="home-chip'+(g===activeGenre?' on':'')+'" data-genre="'+g.replace(/"/g,'&quot;')+'">'+(g==='All'?t('navGames'):genreName(g))+'</button>').join('');}
+function updateResults(){let shown=0;document.querySelectorAll('.hp-card').forEach(w=>{const on=activeGenre==='All'||w.dataset.genre===activeGenre;w.style.display=on?'':'none';if(on)shown++;});const count=document.getElementById('resultCount');if(count)count.textContent=t('count').replace('{n}',shown).replace('{m}',cards.length);let empty=document.querySelector('.hp-no-results');if(!shown&&!empty){empty=document.createElement('div');empty.className='hp-no-results';empty.textContent=t('noMatch');document.querySelector('.featured-grid').appendChild(empty);}else if(shown&&empty){empty.remove();}}
+document.getElementById('homeChips').addEventListener('click',e=>{const b=e.target.closest('.home-chip');if(!b)return;activeGenre=b.dataset.genre;updateResults();renderChips();});
+function renderFavs(){const box=document.getElementById('homeFavGrid'),empty=document.getElementById('homeFavEmpty');if(!box)return;const favs=cards.filter(x=>getFav(x.slug));box.innerHTML=favs.map(x=>{const img=x.a.querySelector('img'),src=img?img.getAttribute('src'):'',href=x.a.getAttribute('href');return '<div class="fav-item"><a href="'+href+'">'+(src?'<img src="'+src+'" alt="" loading="lazy" width="46" height="46">':'')+'<span class="fav-item-name">'+x.title+'</span></a><button type="button" class="fav-item-rm" data-rm="'+x.slug+'" aria-label="'+t('favRemove')+'">×</button></div>';}).join('');empty.style.display=favs.length?'none':'block';const c=document.getElementById('poki2FavCount');if(c)c.textContent=favs.length;}
+document.getElementById('homeSurprise').addEventListener('click',()=>{const pool=cards.filter(x=>activeGenre==='All'||x.genre===activeGenre);if(!pool.length)return;const pick=pool[Math.floor(Math.random()*pool.length)];window.location.assign(pick.a.getAttribute('href'));});
+const favJump=document.getElementById('poki2FavJump'),favMenu=document.getElementById('poki2FavMenu'),favClose=document.getElementById('poki2FavClose');
+function setFavMenu(open){if(!favMenu||!favJump)return;favMenu.hidden=!open;favJump.setAttribute('aria-expanded',open?'true':'false');}
+if(favJump)favJump.addEventListener('click',e=>{e.stopPropagation();setFavMenu(favMenu.hidden);});
+if(favClose)favClose.addEventListener('click',e=>{e.stopPropagation();setFavMenu(false);});
+document.addEventListener('click',e=>{if(favMenu&&!favMenu.hidden&&!e.target.closest('.poki2-fav-wrap'))setFavMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&favMenu&&!favMenu.hidden)setFavMenu(false);});
+const mobileSearchJump=document.getElementById('mobileSearchJump'),mobileSearchPanel=document.getElementById('mobileSearchPanel');
+function setMobileSearch(open){if(!mobileSearchJump||!mobileSearchPanel)return;mobileSearchPanel.hidden=!open;mobileSearchPanel.classList.toggle('on',open);mobileSearchJump.setAttribute('aria-expanded',open?'true':'false');if(open){const input=mobileSearchPanel.querySelector('input');if(input)input.focus();}}
+if(mobileSearchJump)mobileSearchJump.addEventListener('click',()=>setMobileSearch(mobileSearchPanel.hidden));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMobileSearch(false);});
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('.faq-toggle');if(!s)return;const sync=()=>s.textContent=d.open?'−':'+';d.addEventListener('toggle',sync);sync();});
+updateResults();
+applyLang();
+</script>

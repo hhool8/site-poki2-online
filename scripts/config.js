@@ -34,68 +34,29 @@ const network = [
     categories:  'IO, Clicker, Adventure, 2-Player, Sports, Puzzle',
     description: 'A massive 300-game collection sorted A to Z, powered by the azgames.io catalog. Every genre is covered with fresh titles added regularly.',
   },
-  {
-    slug:        'gplus',
-    name:        'Unblocked Games',
-    url:         'https://ubg66.poki2.online/',
-    color:       '#a855f7',
-    emoji:       '🔓',
-    status:      'live',
-    gameCount:   '474+',
-    categories:  'Unblocked, School-Safe, Parkour, IO',
-    description: "School-safe unblocked games in the G+ tradition. Works on Chromebook, survives most school firewalls, and includes the classics teachers haven't blocked yet.",
-  },
-  {
-    slug:        'kids',
-    name:        'Kids Games',
-    color:       '#4ade80',
-    emoji:       '🧒',
-    status:      'soon',
-    gameCount:   '100+',
-    categories:  'Coloring, Matching, Friendly Platformers',
-    description: 'Coming soon — a curated library of age-appropriate browser games for children aged 4–12. Safe for school, no ads, no in-app purchases.',
-  },
-  {
-    slug:        'racing',
-    name:        'Racing Hub',
-    color:       '#f59e0b',
-    emoji:       '🏎️',
-    status:      'soon',
-    gameCount:   '80+',
-    categories:  'Drift, Formula, Off-Road, Stunt',
-    description: 'Coming soon — the dedicated racing portal. Drift Hunters, Moto X3M, and dozens more racing games with instant browser play.',
-  },
-  {
-    slug:        'puzzle',
-    name:        'Puzzle World',
-    color:       '#ec4899',
-    emoji:       '🧩',
-    status:      'soon',
-    gameCount:   '120+',
-    categories:  'Sudoku, Match-3, Logic, Word',
-    description: 'Coming soon — dedicated to brain teasers and puzzle games. 2048, Cut the Rope, Mahjong, and hundreds of logic challenges.',
-  },
-  {
-    slug:        'io',
-    name:        'IO Arena',
-    color:       '#6366f1',
-    emoji:       '🌐',
-    status:      'soon',
-    gameCount:   '60+',
-    categories:  'Multiplayer IO, Battle Royale, Survival',
-    description: 'Coming soon — every major .io game in one place. Agar.io, Slither.io, Krunker, Shell Shockers and more with zero login required.',
-  },
-  {
-    slug:        'stickman',
-    name:        'Stickman Zone',
-    color:       '#64748b',
-    emoji:       '🥷',
-    status:      'soon',
-    gameCount:   '50+',
-    categories:  'Action, Fighting, Parkour, Strategy',
-    description: 'Coming soon — all things stickman. Hook, Archer, Sniper, and dozens of stickman action games in a single fast-loading portal.',
-  },
+  // 2026-12-03: the G+ / GamePix / GeometryLite page hosts were retired, and the
+  // five never-launched "coming soon" portals were dropped. Asset origins such as
+  // ubg66.poki2.online are NOT public sites — do not re-list.
 ];
+
+// Public page hosts are exactly apex + play + azgames. Asset origins (letter
+// hosts, 1/2/9/2048/ubg66/mobileapp/snakebird) and the three hosts retired on
+// 2026-12-03 (gamepix / geometrylite / unblocked-games-g-plus) must never be
+// advertised here. Runs on every require (build.js requires this file), so a
+// re-listed host fails the build instead of silently drifting back into footers,
+// llms.txt and the legal pages.
+const LIVE_PAGE_HOSTS = new Set(['play.poki2.online', 'azgames.poki2.online']);
+const liveEntries = network.filter(e => e.status === 'live');
+if (liveEntries.length !== LIVE_PAGE_HOSTS.size) {
+  throw new Error(`[network] expected exactly ${LIVE_PAGE_HOSTS.size} live page hosts, got ${liveEntries.length}`);
+}
+for (const entry of network) {
+  if (!entry.url) continue;
+  const host = new URL(entry.url).hostname;
+  if (!LIVE_PAGE_HOSTS.has(host)) {
+    throw new Error(`[network] non-retained host listed: ${host} (${entry.status})`);
+  }
+}
 
 // ── Static pages metadata ──────────────────────────────────────────────────────
 const pages = [

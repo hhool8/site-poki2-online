@@ -1,0 +1,97 @@
+{
+  "schema": "poki2.guides/v1",
+  "note": "Compiled source for the three-block guide contract (site-replan-2026-12-03.md section 3). Each claim cites evidence ids that MUST exist in src/data/guide-sources.json; the compiler refuses orphan ids, bare URLs, missing sources and generic filler. Prose is paraphrased, never copied verbatim from a third party (cross-host 8-gram sharing must stay 0).",
+  "source_of_truth": "src/data/guide-sources.json",
+  "games": {
+    "geometry-dash": {
+      "title": "Geometry Dash",
+      "blocks": [
+        {
+          "heading": "How it works",
+          "claims": [
+            {
+              "text": "The icon rolls forward on its own and you never steer it sideways. One input - Space, the up arrow, a mouse click or a screen tap - handles every jump, thrust and gravity flip; holding it lengthens the jump arc, and the exact arc changes with the form you are currently in.",
+              "source": "gdnet",
+              "evidence": ["gdnet-1", "gdnet-2"]
+            },
+            {
+              "text": "Winning means reaching the end of the stage without touching a spike, and any collision ends the attempt and returns you to 0%. Coloured gates rewrite gravity, speed and momentum as you pass, so the same single button does a different job in each section of a run.",
+              "source": "gd22",
+              "evidence": ["gd22-2", "gd22-3"]
+            },
+            {
+              "text": "This browser edition is free to play and needs no download - press play and it starts in the tab you are already in. There is no installer, no launcher and no separate client to open before you can attempt a stage.",
+              "source": "gdnet",
+              "evidence": ["gdnet-9", "gdnet-10"]
+            },
+            {
+              "text": "On this page the game is embedded inline and the heart button saves it to this browser's localStorage under a per-game key. No account is needed and nothing is synced to a server, so favourites survive a reload on this device only.",
+              "source": "site",
+              "evidence": ["site-1", "site-2", "site-3"]
+            }
+          ]
+        },
+        {
+          "heading": "Level reading",
+          "claims": [
+            {
+              "text": "For the build embedded here we can verify no fixed levels on the page itself. One public listing describes a 15-stage browser remake running from Stereo Madness to Electrodynamix, but that is a different edition rather than the copy served on this domain.",
+              "source": "gdgg",
+              "evidence": ["gdgg-7"]
+            },
+            {
+              "text": "Other releases in the series ship their own stage counts - 3 standalone levels in Meltdown, 10 in World and 3 winter stages in SubZero. Those are separate editions with their own track lists, so they are not a numbered level map for this embed.",
+              "source": "gd22",
+              "evidence": ["gd22-10", "gd22-11", "gd22-12"]
+            },
+            {
+              "text": "What rises instead of a level number is pace and layout: community stages are graded from Auto at 1 star up to Demon at 10 stars, speed portals shift velocity from 0.5x to 4x, mirror portals reverse the approach direction, and dual portals split one icon into two driven by the same button.",
+              "source": "gd22",
+              "evidence": ["gd22-4", "gd22-5"]
+            },
+            {
+              "text": "Progress inside a run is a percentage that resets to 0% on every crash, so the count of obstacles you clear before the next hard transition is the real measure of a stage. Practice checkpoints let you pin that transition instead of replaying the whole approach each time.",
+              "source": "gd22",
+              "evidence": ["gd22-8", "gd22-9"]
+            }
+          ]
+        },
+        {
+          "heading": "Difficulty breakdown",
+          "claims": [
+            {
+              "text": "The cube has a fixed jump height, so a lone ground spike is cleared by jumping late while a multi-spike pit needs an early jump. The practical fix is to read the gap width before committing, because that timing window moves with the obstacle and cannot be adjusted mid-air.",
+              "source": "gdgg",
+              "evidence": ["gdgg-3"]
+            },
+            {
+              "text": "In ship sections a continuously held button thrusts the craft far too fast and drives it into the ceiling. Use short, regular taps to hold a level altitude through narrow spike tunnels; the same micro-adjustment applies to the wave, where tiny taps control height and overcorrecting is the mistake.",
+              "source": "gdgg",
+              "evidence": ["gdgg-4", "gdgg-10", "gdnet-8"]
+            },
+            {
+              "text": "Yellow and pink ground pads launch the icon automatically, so clicking while you roll over one can send you into overhead spikes. Ground pads need no input at all, whereas floating orbs are the opposite: they only fire if you click while overlapping their mid-air hitbox.",
+              "source": "gdgg",
+              "evidence": ["gdgg-8", "gdgg-9", "gd22-9"]
+            },
+            {
+              "text": "Spike collision boxes are a little tighter than the triangle artwork, which means brushing the extreme tip may still let you through; square blocks and saw blades, by contrast, end the run on any touch. Plan to clear the hazard cleanly and treat a lucky graze as a reprieve, never as a repeatable line.",
+              "source": "gd22",
+              "evidence": ["gd22-6"]
+            },
+            {
+              "text": "Audio lag is a hidden difficulty multiplier: wireless headphones can add 100-200 ms and push the beat behind the visual spikes. Use wired audio or speakers, close background tabs and play fullscreen, because the soundtrack is the timing cue for both jumps and orb presses.",
+              "source": "gd22",
+              "evidence": ["gd22-7", "gdnet-6", "gdnet-7"]
+            },
+            {
+              "text": "Should you keep going or start over? Practice mode gives you two keys: Z plants a manual save marker immediately ahead of a difficult gate change, and X removes one that was placed badly, letting you drill that stretch without replaying the opening on every attempt. Outside practice, a single crash wipes progress back to the start, so take the reset and listen to the rhythm again instead of insisting on an identical route.",
+              "source": "gd22",
+              "evidence": ["gd22-8", "gdnet-5"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

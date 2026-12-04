@@ -93,12 +93,29 @@
     .game-toolbar-left{overflow:hidden;min-width:0;flex:1}
     .game-tb-title{font-size:.875rem;font-weight:600;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
     .game-toolbar-right{display:flex;align-items:center;gap:.1rem;flex-shrink:0;margin-left:.5rem}
-    .tb-btn{display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:none;color:#94a3b8;cursor:pointer;padding:.35rem .45rem;border-radius:6px;font-size:.8rem;font-family:inherit;line-height:1;transition:background .15s,color .15s}
+    .tb-btn{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;background:transparent;border:none;color:#94a3b8;cursor:pointer;padding:.35rem .45rem;border-radius:6px;font-size:.8rem;font-family:inherit;line-height:1;transition:background .15s,color .15s}
     .tb-btn:hover{background:rgba(255,255,255,.09);color:#e2e8f0}
     .tb-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
+    /* Share buttons carry a glyph, not an <svg>, so they inherited the text
+       metrics (19x24 and 23x24 at every width) while every icon button sat at
+       32x29 — two controls below the WCAG 2.5.8 24x24 floor, measured on
+       /fgame/geometry-dash.html 2026-12-04. Give the glyph the same 18px box
+       the icons get, so all buttons share one height without hiding either. */
+    .tb-btn.tb-glyph{min-width:32px;min-height:24px;font-size:.95rem;font-weight:700}
+    .tb-btn.tb-glyph>span{display:block;width:18px;line-height:18px;text-align:center}
     .tb-btn.tb-liked{color:#6366f1}.tb-btn.tb-liked svg{fill:rgba(99,102,241,.25)}
     .tb-btn.tb-favorited{color:#ec4899}.tb-btn.tb-favorited svg{fill:rgba(236,72,153,.25)}
     #tb-like-count{font-variant-numeric:tabular-nums;min-width:2ch}
+    /* Giving the two glyph buttons their real box widened the row from 297px to
+       317px, which overflows the 342px toolbar at 390px (measured: scrollWidth
+       353 vs clientWidth 342). The toolbar is nowrap and 48px tall by design, so
+       the row has to shed something: the two social shares go first, exactly as
+       azgames already does at 560px. The core player controls never hide. */
+    @media (max-width:560px){
+      #tb-x,#tb-facebook{display:none}
+      .game-toolbar{padding:0 .5rem}
+      .game-toolbar-right{gap:0;margin-left:.25rem}
+    }
     /* Theater mode — preserve iframe aspect ratio to reduce game resize/reload */
     #game-wrap.theater-mode{position:fixed;inset:0;z-index:9000;border-radius:0;margin:0;max-width:none;background:#000;align-items:center;justify-content:center}
     #game-wrap.theater-mode #game-iframe{height:calc(100vh - 48px)!important;width:auto!important;aspect-ratio:16/9;max-width:100vw}
@@ -124,37 +141,7 @@
 </head>
 <body class="article-page poki2-page">
 
-  <nav class="site-nav" aria-label="Main navigation">
-    <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="Poki2" width="28" height="28" loading="eager"><span>Poki2</span></a>
-    <ul class="nav-links" id="nav-links" role="list">
-      <li><a href="/">Home</a></li>
-      <li class="nav-has-dropdown">
-        <a href="/fgame/" aria-haspopup="true" aria-expanded="false"><span>Games</span><span class="nav-caret" aria-hidden="true"></span></a>
-        <ul class="nav-dropdown" role="menu">
-          <li><a href="/fgame/">All Games</a></li>
-          <li><a href="/fgame/action-shooter">Action &amp; Shooter</a></li>
-          <li><a href="/fgame/racing">Racing</a></li>
-          <li><a href="/fgame/platformer-arcade">Platformer &amp; Arcade</a></li>
-          <li><a href="/fgame/endless-runner">Endless Runner</a></li>
-          <li><a href="/fgame/puzzle">Puzzle</a></li>
-          <li><a href="/fgame/sports-io">Sports &amp; IO</a></li>
-        </ul>
-      </li>
-      <li><a href="/blog/">Blog</a></li>
-    </ul>
-    <div class="nav-search-wrap" id="nav-search-wrap">
-      <form class="nav-search-form" action="/search/" method="get" role="search" aria-label="Search Poki2" autocomplete="off">
-        <input class="nav-search-input" id="nav-search-input" type="search" name="q" placeholder="Search games..." aria-label="Search games" autocomplete="off" maxlength="100" aria-autocomplete="list" aria-controls="nav-search-dropdown" aria-expanded="false">
-        <button class="nav-search-btn" type="submit" aria-label="Search">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </button>
-      </form>
-      <div class="nav-search-dropdown" id="nav-search-dropdown" role="listbox" aria-label="Search suggestions" hidden></div>
-    </div>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  {{NAV}}
 
   <main id="content">
     <div class="page-wrap">
@@ -206,8 +193,8 @@
             <button class="tb-btn" id="tb-share" aria-label="Share this game" title="Share">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
             </button>
-            <button class="tb-btn" id="tb-x" aria-label="Share on X" title="Share on X">X</button>
-            <button class="tb-btn" id="tb-facebook" aria-label="Share on Facebook" title="Share on Facebook">f</button>
+            <button class="tb-btn tb-glyph" id="tb-x" aria-label="Share on X" title="Share on X"><span>X</span></button>
+            <button class="tb-btn tb-glyph" id="tb-facebook" aria-label="Share on Facebook" title="Share on Facebook"><span>f</span></button>
             <!-- Report -->
             <button class="tb-btn" id="tb-report" aria-label="Report a problem" title="Report a problem">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
@@ -492,83 +479,7 @@
     })();
   </script>
 
-  <script>
-    (function () {
-      var btn   = document.getElementById('nav-toggle');
-      var links = document.getElementById('nav-links');
-      var topNavLinks = document.querySelectorAll('.nav-links > li > a');
-      var gameNavItem = document.querySelector('.nav-has-dropdown');
-      var gameNavLink = gameNavItem ? gameNavItem.querySelector('a') : null;
-
-      function syncTopNavState() {
-        var path = window.location.pathname.replace(/\/+$/, '') || '/';
-        var activeHref = '';
-        if (path === '/') { activeHref = '/'; }
-        else if (path.indexOf('/fgame') === 0) { activeHref = '/fgame/'; }
-        else if (path.indexOf('/blog') === 0)  { activeHref = '/blog/'; }
-        else if (path === '/about')   { activeHref = '/about'; }
-        else if (path === '/contact') { activeHref = '/contact'; }
-        Array.prototype.forEach.call(topNavLinks, function (link) {
-          if (activeHref && link.getAttribute('href') === activeHref) {
-            link.setAttribute('aria-current', 'page');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      }
-
-      function closeMainMenu() {
-        if (!btn || !links) return;
-        links.classList.remove('open');
-        btn.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('nav-open');
-      }
-
-      function closeGameDropdown() {
-        if (!gameNavItem || !gameNavLink) return;
-        gameNavItem.classList.remove('open');
-        gameNavLink.setAttribute('aria-expanded', 'false');
-      }
-
-      if (btn && links) {
-        btn.addEventListener('click', function () {
-          var open = links.classList.toggle('open');
-          btn.classList.toggle('open', open);
-          btn.setAttribute('aria-expanded', open);
-          document.body.classList.toggle('nav-open', open);
-          if (!open) closeGameDropdown();
-        });
-      }
-
-      if (gameNavItem && gameNavLink) {
-        gameNavLink.addEventListener('click', function (e) {
-          if (!window.matchMedia('(max-width: 768px)').matches) return;
-          e.preventDefault();
-          var open = gameNavItem.classList.toggle('open');
-          gameNavLink.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        gameNavItem.querySelectorAll('.nav-dropdown a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            if (!window.matchMedia('(max-width: 768px)').matches) return;
-            closeGameDropdown();
-            closeMainMenu();
-          });
-        });
-      }
-
-      document.addEventListener('click', function (e) {
-        if (!gameNavItem || !window.matchMedia('(max-width: 768px)').matches) return;
-        if (!gameNavItem.contains(e.target)) closeGameDropdown();
-      });
-
-      window.addEventListener('resize', function () {
-        if (!window.matchMedia('(max-width: 768px)').matches) closeGameDropdown();
-      });
-
-      syncTopNavState();
-    })();
-  </script>
+  {{NAV_SCRIPTS}}
 
   <script>
     (function () {
