@@ -800,6 +800,15 @@ kbd { background: var(--surface-2, #2a2040); border: 1px solid var(--border); bo
 :root[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.08)}
 .home-only{display:none}
 .home-page .home-only{display:flex}
+/* The nav tool cluster also held the language <select>, and that is the one
+   thing that must NOT show: the 8-language dictionary and its applyLang()
+   live only in index.html, so on every other page the control changes nothing
+   a reader can see. Hiding the select rather than the whole cluster keeps
+   favourites and the mobile search jump consistent across page types — the
+   cluster itself was never the homepage's private property.
+   Declared after `.home-only` so it wins the tie at equal specificity. */
+.site-nav .poki2-nav-tools{display:flex}
+.site-nav .poki2-lang{display:none}
 
 /* Site-level theme switch: present on every page, not just the homepage. */
 .site-theme{
