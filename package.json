@@ -15,7 +15,8 @@
     "bing": "node scripts/bing-status.js",
     "lastmod": "node scripts/gen-lastmod.js",
     "check:lastmod": "node scripts/check-sitemap-lastmod.js",
-    "check:lastmod:gate": "node scripts/check-sitemap-lastmod.js; rc=$?; if [ $rc -eq 3 ]; then echo 'lastmod check skipped (shallow clone)'; exit 0; fi; exit $rc"
+    "check:lastmod:gate": "node scripts/check-sitemap-lastmod.js; rc=$?; if [ $rc -eq 3 ]; then echo 'lastmod check skipped (shallow clone)'; exit 0; fi; exit $rc",
+    "check:lastmod:map": "node scripts/check-lastmod-map.js"
   },
   "devDependencies": {
     "sharp": "^0.34.5",
