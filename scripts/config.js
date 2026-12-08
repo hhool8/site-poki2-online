@@ -223,7 +223,7 @@ const pages = [
     outputFile: 'fgame/2-player-games.html',
     bodyClass:  'static-page games-page',
     title:      'Poki 2 Player Games — Play Free with a Friend | Poki2',
-    description:'Play Poki 2 player games free in your browser — same-screen titles like Basket Random, Head Soccer 2024 and Hockey Random, plus online multiplayer shooters. No download.',
+    description:'Play Poki 2 player games free — same-screen titles like Basket Random, Head Soccer 2024 and Hockey Random, plus online multiplayer shooters.',
     canonical:  'https://poki2.online/fgame/2-player-games',
     schema: [{
       '@context': 'https://schema.org',
@@ -339,7 +339,7 @@ const blogPosts = [
   {
     slug:       'browser-game-page-weight',
     title:      'What a Browser Game Page Really Weighs',
-    description:'We measured one game page tag by tag: 272 KB, 6 requests, and a single ad script 14.6x larger than the game itself. Here are the numbers, including the one we have not fixed.',
+    description:'We measured one game page tag by tag: 272 KB, 6 requests, and an ad script 14.6x the game itself — the numbers, including what we have not fixed.',
     date:       'November 28, 2026',
     isoDate:    '2026-11-28',
     category:   'Guides',
@@ -347,8 +347,8 @@ const blogPosts = [
   },
   {
     slug:       'games-like-cookie-clicker',
-    title:      'Games Like Cookie Clicker: 5 Free Idle Games to Play Next',
-    description:'Five free browser games that scratch the same itch as Cookie Clicker — one sci-fi clicker, one meme pick, one idle tycoon and one idle tower defense. No download, no account.',
+    title:      'Games Like Cookie Clicker: 5 Free Idle Games',
+    description:'Five free games like Cookie Clicker — one sci-fi clicker, one meme pick, one idle tycoon, one idle tower defense. No download, no account.',
     date:       'November 2, 2026',
     isoDate:    '2026-11-02',
     category:   'Top Lists',
@@ -389,7 +389,7 @@ const blogPosts = [
   },
   {
     slug:       'best-multiplayer-browser-games',
-    title:      '6 Best Multiplayer Browser Games to Play Right Now',
+    title:      '6 Best Multiplayer Browser Games Now',
     description:'Compete against real players in these 6 multiplayer browser games. No downloads, no accounts — just open your browser and start playing.',
     date:       'March 12, 2026',
     isoDate:    '2026-03-12',
@@ -489,7 +489,7 @@ const blogPosts = [
   {
     slug:       'best-idle-clicker-browser-games',
     title:      '8 Best Idle & Clicker Browser Games in 2026',
-    description:'Cookie Clicker, Clicker Heroes, Realm Grinder and more — the best idle and incremental browser games ranked by depth, replayability, and session flexibility.',
+    description:'Cookie Clicker, Clicker Heroes, Realm Grinder and more — the best idle and incremental browser games, ranked by depth and replayability.',
     date:       'April 5, 2026',
     isoDate:    '2026-04-05',
     updated:    'September 27, 2026',
@@ -555,7 +555,7 @@ const blogPosts = [
   {
     slug:       'best-2-player-games-guide',
     title:      'Best Two-Player Browser Games: Complete Guide',
-    description:'8 two-player browser games with full controls listed — whether you\'re on the same keyboard or playing across the internet, these are the best options available.',
+    description:'8 two-player browser games with full controls listed — same keyboard or online, these are the best options available.',
     date:       'April 8, 2026',
     isoDate:    '2026-04-08',
     updated:    'November 4, 2026',

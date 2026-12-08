@@ -19,7 +19,7 @@
 - Idle & Sandbox: Cookie Clicker, Bombardino Crocodilo Clicker, Plants vs Brainrots
 
 ## Popular Games
-- [2048](https://poki2.online/fgame/2048): The classic tile-merging puzzle game.
+- [2048](https://play.poki2.online/game/2/2048/): The classic tile-merging puzzle game.
 - [Slope](https://poki2.online/fgame/slope): High-speed 3D endless ball-rolling game.
 - [Cookie Clicker](https://poki2.online/fgame/cookie-clicker): The iconic idle clicker game.
 - [Run 3](https://poki2.online/fgame/run-3): Outer-space endless runner in a 3D tunnel.
@@ -27,7 +27,7 @@
 - [Drift Hunters](https://poki2.online/fgame/drift-hunters): Realistic 3D drift racing with tunable cars.
 - [Shell Shockers](https://poki2.online/fgame/shell-shockers): Multiplayer egg-based first-person shooter.
 - [Geometry Dash](https://poki2.online/fgame/geometry-dash): Rhythm-based obstacle platformer.
-- [Basketball Stars](https://poki2.online/fgame/basketball-stars): 1v1 street basketball with trick shots.
+- [Basketball Stars](https://play.poki2.online/game/b/basketball-stars/): 1v1 street basketball with trick shots.
 - [Retro Bowl](https://poki2.online/fgame/retro-bowl): Retro-style American football management game.
 
 ## The Poki2 Network (Page Hosts)
