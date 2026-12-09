@@ -1698,6 +1698,26 @@ function checkGameConsistency(games) {
 const CHROME_TEMPLATES = ['base.html', 'game.html', 'article.html'];
 let chrome;
 
+// robots.txt grows by adding crawler groups, and a new group inherits nothing
+// from "*" (RFC 9309 §2.2.1). That makes "forgot the Content-Signal on the new
+// group" an omission, not a typo — it ships silently and only a crawler's
+// policy actually changes. 2026-12-09: the file carried the training policy as
+// allow/disallow groups but no Content-Signal at all, so every AI crawler read
+// "no preference stated" rather than the intent the groups encoded.
+function assertContentSignals() {
+  const guard = path.join(__dirname, 'check-robots-signals.js');
+  const robotsFile = path.join(ROOT, 'public', 'robots.txt');
+  try {
+    const out = execFileSync(process.execPath, [guard, robotsFile], {
+      stdio: 'pipe', encoding: 'utf8',
+    });
+    console.log(`  ${out.trim()}`);
+  } catch (err) {
+    const detail = (err.stdout || '') + (err.stderr || '');
+    throw new Error(`[content-signal guard] robots.txt content policy is inconsistent:\n${detail.trim()}`);
+  }
+}
+
 function assertChromeWiring() {
   const problems = [];
   for (const name of CHROME_TEMPLATES) {
@@ -1789,6 +1809,7 @@ function main() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
   checkGameConsistency(visibleGames);
+  assertContentSignals();
   assertChromeWiring();
   assertSingleControlSize();
   chrome = loadChrome();

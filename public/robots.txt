@@ -1,11 +1,53 @@
 # ==========================================
+# 0. Content Signals
+# ==========================================
+# As a condition of accessing this website, you agree to abide by
+# the following content signals:
+#   (a) if a content-signal = yes, you may collect content for the
+#       corresponding use;
+#   (b) if a content-signal = no, you may not collect content for the
+#       corresponding use;
+#   (c) if the operator does not include a content signal for a use,
+#       the operator neither grants nor restricts permission for it.
+#
+# The three signals defined by the Content Signals policy:
+#   search   - building a search index and returning links or short
+#              excerpts. Search does not include AI-generated search
+#              summaries.
+#   ai-input - feeding content into one or more models at request time
+#              (RAG, grounding, AI-generated search answers).
+#   ai-train - training or fine-tuning AI models.
+#
+# `use` is Cloudflare's July 2026 extension to that three-field
+# policy, still described by its author as a test. Least to most
+# permissive: use=immediate (interact, store and reuse nothing),
+# use=reference (index, excerpt, link back), use=full (summarize and
+# reproduce). Parsers that do not implement `use` ignore the field;
+# it neither grants nor withholds anything there.
+#
+# Restrictions expressed via content signals are express reservations
+# of rights under Article 4 of EU Directive 2019/790 (DSM).
+#
+# WHY THE SIGNAL IS REPEATED IN EVERY GROUP
+# RFC 9309 section 2.2.1: a crawler obeys the merged rules of the
+# groups whose user-agent line matches its product token, and reads
+# the "*" group only when no named group matches. A Content-Signal
+# written once inside "*" would therefore never reach Googlebot,
+# Bingbot or any AI crawler below, because each has its own group.
+# scripts/build.js enforces the repetition; see assertContentSignals.
+# Groups that already carry a blanket "Disallow: /" are exempt: no
+# content is collected from them, so no use preference applies.
+
+# ==========================================
 # 1. Allow all search engine crawlers
 # ==========================================
 User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
 # Bing Webmaster: explicit crawl-delay to prevent rate-limiting (seconds)
 User-agent: Bingbot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 Crawl-delay: 5
 
@@ -17,32 +59,42 @@ Crawl-delay: 5
 
 # OpenAI real-time / user-triggered search fetcher
 User-agent: ChatGPT-User
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
 # OpenAI search crawler (for ChatGPT Search / Browse)
 User-agent: OAI-SearchBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
 # Perplexity search engine crawler
 User-agent: PerplexityBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
 # Anthropic Claude search & live fetcher
 User-agent: ClaudeBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
 # Anthropic's user-triggered search fetcher (Claude search)
 User-agent: Claude-SearchBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
 # Google AI Overviews (served by Googlebot, already allowed above)
 User-agent: Googlebot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
 # ==========================================
 # 3. Block pure AI TRAINING / bulk scrapers
 #    (no search-ranking benefit; these only
 #     harvest data for model training)
+#
+#    No Content-Signal here on purpose: "Disallow: /" already
+#    removes every path from the crawlable set, so there is no
+#    collected content for a use preference to govern.
 # ==========================================
 User-agent: GPTBot
 Disallow: /
