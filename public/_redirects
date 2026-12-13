@@ -25,6 +25,22 @@
 /2-player-games   /fgame/2-player-games  301
 /2-player-games/  /fgame/2-player-games  301
 
+# The manifest was renamed to /manifest.json on 2026-12-13. Both files declared
+# 192px and 512px icons, so either one installs; they were two DIFFERENT lists on
+# one origin, not one broken and one fixed. The old one (name "Poki2 - Free
+# Browser Games Network") had no maskable purpose, so Android crops its launcher
+# icon into a shape the artwork does not fill, and it carried a third stop at
+# 48px that no install prompt uses. The new one has 192/512 plus maskable
+# variants. Two manifests on one origin means which values a browser reads
+# depends on which page it landed on; that is the defect, not the icon list.
+#
+# All three head templates now point at /manifest.json and the old file is gone,
+# so a request for the old path would 404 at anything still holding the previous
+# <link> - HTML is served with s-maxage=3600, so a cached page can outlive the
+# deploy by hours. 301 instead of deleting in silence.
+# Declarations in this file: 33 of 100.
+/site.webmanifest  /manifest.json  301
+
 # Old game index path
 /games          https://play.poki2.online/             301
 /games/         https://play.poki2.online/             301
