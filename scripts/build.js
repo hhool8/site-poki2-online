@@ -1646,6 +1646,88 @@ function minifyCss(src) {
     .replace(/\n/g, '');                  // remove newlines
 }
 
+// The service worker's cache name must describe the bytes it caches. Hand-written,
+// it is a lie the moment anyone edits style.css: `poki2.online-pwa-3e03b979` was
+// committed once in the PWA change and nothing in this build ever recomputed it, so
+// every later deploy would have kept serving the shell from the previous one while
+// the network returned the new files — a site that looks stale to exactly the
+// returning visitors the worker was added for. Deriving the token from those files
+// makes "changed" and "new cache name" the same event.
+//
+// Which files: every one the worker answers cache-first, which is its own STATIC
+// regex over css/js/images/fonts/json, plus the root document. Not just the SHELL
+// array — measured 2026-12-13, SHELL lists 4 entries and contains no CSS or JS at
+// all, so a token derived from SHELL alone did not move when style.css changed
+// (verified: appended a comment to css/style.css, rebuilt, token identical). The
+// worker caches .css/.js cache-first, so that token would have shipped a new
+// stylesheet under an old cache key and every returning visitor would have kept the
+// old one. SHELL is the pre-cache list; the cache-first set is the staleness set.
+function sha8(buf) {
+  return require('crypto').createHash('sha256').update(buf).digest('hex').slice(0, 8);
+}
+
+function stampServiceWorker() {
+  const swPath = path.join(DIST, 'sw.js');
+  if (!fs.existsSync(swPath)) return;
+
+  const source = fs.readFileSync(swPath, 'utf8');
+  const shellMatch = source.match(/const\s+SHELL\s*=\s*\[([^\]]*)\]/);
+  const staticMatch = source.match(/const\s+STATIC\s*=\s*\/(.+)\/[a-z]*\s*;/);
+  if (!shellMatch || !staticMatch) {
+    throw new Error("[sw] dist/sw.js must declare SHELL and STATIC so the token can be derived");
+  }
+
+  // SHELL must be installable: a missing entry makes cache.addAll() reject and the
+  // whole pre-cache silently falls back to network-only.
+  const shell = shellMatch[1]
+    .split(',')
+    .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
+    .filter(Boolean);
+  for (const entry of shell) {
+    const rel = entry.replace(/^\//, '');
+    const file = rel === '' ? path.join(DIST, 'index.html') : path.join(DIST, rel);
+    if (!fs.existsSync(file)) {
+      throw new Error(`[sw] SHELL lists ${entry} but ${file} does not exist`);
+    }
+  }
+
+  // Token = hash of every cache-first byte, in path order so the value is stable.
+  // The worker file itself is excluded: it matches STATIC (.js) and would otherwise
+  // be hashed into the very value it carries, a self-feeding field. It is stable
+  // today only because copyDir() overwrites dist/sw.js with the public/ placeholder
+  // before this runs; that is an accident of ordering, not a property.
+  const cacheFirst = new RegExp(staticMatch[1], 'i');
+  const selfPath = path.resolve(swPath);
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (cacheFirst.test(entry.name) && path.resolve(full) !== selfPath) files.push(full);
+    }
+  };
+  walk(DIST);
+
+  const hash = require('crypto').createHash('sha256');
+  for (const f of files) {
+    hash.update(path.relative(DIST, f).split(path.sep).join('/'));
+    hash.update('\0');
+    hash.update(fs.readFileSync(f));
+    hash.update('\0');
+  }
+  const token = hash.digest('hex').slice(0, 8);
+
+  const stamped = source.replace(
+    /const\s+CACHE\s*=\s*'[^']*'/,
+    `const CACHE = 'poki2.online-pwa-${token}'`
+  );
+  if (stamped === source && !source.includes(`poki2.online-pwa-${token}`)) {
+    throw new Error("[sw] no `const CACHE = '...'` declaration to stamp");
+  }
+  fs.writeFileSync(swPath, stamped, 'utf8');
+  console.log(`  stamped sw cache: poki2.online-pwa-${token} (over ${files.length} cache-first files, ${shell.length} pre-cached)`);
+}
+
 function copyAssets() {
   console.log('\n[8/8] Copying assets…');
 
@@ -1667,6 +1749,8 @@ function copyAssets() {
 
   copyDir(PUB_SRC, DIST);
   console.log('  copied public/');
+
+  stampServiceWorker();
 
   const staleFiles = ['test.html'];
   for (const f of staleFiles) {

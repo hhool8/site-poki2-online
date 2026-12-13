@@ -1,5 +1,8 @@
 /* Poki2 - Free Browser Games Portal — service worker. Cache static shell, network-first HTML. */
-const CACHE = 'poki2.online-pwa-3e03b979';
+// Stamped at build time from the hash of every cache-first file (scripts/build.js
+// stampServiceWorker). Do not edit the token by hand: the value below is a
+// placeholder that only survives when this file is served without a build.
+const CACHE = 'poki2.online-pwa-DEV';
 const SHELL = ['/', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
 const STATIC = /\.(css|js|png|webp|ico|svg|woff2?|ttf|eot|otf|gif|jpg|jpeg|json)(\?.*)?$/i;
 
