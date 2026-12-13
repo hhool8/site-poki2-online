@@ -1117,7 +1117,21 @@ function buildPages() {
     const content = read(contentFile);
     let finalContent = content;
 
-    // If building the homepage, inject generated featured + editor pick grids
+    // If building the homepage, inject the generated featured grid.
+    //
+    // There used to be three more injections here: an editors-picks grid, an
+    // all-games directory and an all-blog directory. Their <!-- GENERATED_* -->
+    // placeholders were removed from src/content/index.html at some point, but
+    // the renderers and the .replace() calls stayed. String.replace() on a
+    // needle that is not present returns the input unchanged and throws nothing,
+    // so three functions kept computing markup -- one of them sorting titles
+    // with localeCompare, i.e. dependent on the ICU collation of whatever
+    // machine runs the build -- and the result was discarded. Measured
+    // 2026-12-13: az-link, the class all three emitted, appeared zero times in
+    // dist, and every generated-home check passed because the surviving grid
+    // was the one still wired up. Dead code that looks like a live ordering
+    // decision is worse than no code: it misleads whoever next asks "why is the
+    // homepage ordered this way". The assertion below replaces the silence.
     if (page.slug === 'index') {
       function renderFeaturedGrid(games) {
         const cards = games.slice(0, 12).map(g => {
@@ -1127,35 +1141,14 @@ function buildPages() {
         return `<div class="featured-grid" style="margin-top:1.5rem">\n      ${cards}\n    </div>`;
       }
 
-      function renderEditorsPicks(games) {
-        // 6 cards from games[6..12] – no overlap with Featured
-        const picks = games.length >= 24 ? games.slice(12, 24) : games.slice(0, 12);
-        const cards = picks.map(g =>
-          `<a href="${gameHref(g)}" class="featured-card">${gamePicture(g.slug, { alt: g.title, w: 160, h: 160, sizes: '160px' })}<span class="featured-card-label">${esc(g.title)}</span><span class="featured-card-src">${esc(g.category || g.genre || '')}</span></a>`
-        ).join('\n      ');
-        return `<div class="featured-grid" style="margin-top:1.5rem">\n      ${cards}\n    </div>`;
+      const gridNeedle = '<!-- GENERATED_FEATURED_GRID -->';
+      if (!finalContent.includes(gridNeedle)) {
+        throw new Error(
+          `[home] src/content/index.html has no ${gridNeedle} marker, so the featured grid would be ` +
+          `silently omitted and the homepage would ship without its 12 game cards`
+        );
       }
-
-      function renderAllGamesDirectory(games) {
-        const sorted = [...games].sort((a, b) => a.title.localeCompare(b.title));
-        const links = sorted.map(g =>
-          `<a href="${gameHref(g)}" class="az-link">${esc(g.title)}</a>`
-        ).join('\n        ');
-        return `<div style="display:flex;flex-wrap:wrap;gap:.55rem .9rem;justify-content:center;max-width:980px;margin:1.5rem auto 0">\n        ${links}\n      </div>`;
-      }
-
-      function renderAllBlogDirectory(blogPosts) {
-        const sorted = [...blogPosts].sort((a, b) => a.title.localeCompare(b.title));
-        const links = sorted.map(p =>
-          `<a href="/blog/${p.slug}" class="az-link">${esc(p.title)}</a>`
-        ).join('\n        ');
-        return `<div style="display:flex;flex-wrap:wrap;gap:.55rem .9rem;justify-content:center;max-width:980px;margin:1.5rem auto 0">\n        ${links}\n      </div>`;
-      }
-
-      finalContent = finalContent.replace('<!-- GENERATED_FEATURED_GRID -->', renderFeaturedGrid(visibleGames));
-      finalContent = finalContent.replace('<!-- GENERATED_EDITORS_PICKS -->', renderEditorsPicks(visibleGames));
-      finalContent = finalContent.replace('<!-- GENERATED_ALL_GAMES_DIRECTORY -->', renderAllGamesDirectory(visibleGames));
-      finalContent = finalContent.replace('<!-- GENERATED_ALL_BLOG_DIRECTORY -->', renderAllBlogDirectory(blogPosts));
+      finalContent = finalContent.replace(gridNeedle, renderFeaturedGrid(visibleGames));
     }
 
     // /2-player-games — two grids, driven by the `players` field so the page
