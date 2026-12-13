@@ -1662,8 +1662,73 @@ function minifyCss(src) {
 // worker caches .css/.js cache-first, so that token would have shipped a new
 // stylesheet under an old cache key and every returning visitor would have kept the
 // old one. SHELL is the pre-cache list; the cache-first set is the staleness set.
+//
+// Reproducibility (why the token now matches across machines): the hashed set
+// includes PNGs, and PNGs used to be re-rendered by sharp at build time, so the
+// same commit produced different bytes on macOS and on Cloudflare's Linux image
+// and the token differed per environment (live ac24efce vs local 11d355af on the
+// same commit). The generators are out of `npm run build` now (see
+// assertBrandAssets above), so every byte this hashes is a committed byte and the
+// token is a function of the commit alone.
 function sha8(buf) {
   return require('crypto').createHash('sha256').update(buf).digest('hex').slice(0, 8);
+}
+
+// Brand artwork is committed, not generated, and this build no longer regenerates
+// it. Reason (measured 2026-12-13): gen-favicons/gen-og-image/gen-game-og-images
+// rasterize SVG text through sharp, whose glyph rendering depends on libvips plus
+// the host's system fonts. Those scripts used to run inside `npm run build`, which
+// means Cloudflare Pages re-rendered all 81 committed PNGs on Linux/x64 where the
+// requested families ("Arial Black, Arial") are absent. Measured against the
+// committed bytes, the deployed og-image had the title ending at x=588 with 11413
+// ink pixels versus x=631 and 16490 locally -- a 31% lighter wordmark, i.e. a
+// substituted font, not compression noise. Same story on the social cards
+// (/social/2048-drop.png: 13089 differing pixels in the title strip). Every image
+// the CI produced was therefore a different picture from the one reviewed.
+//
+// The split: `npm run gen:assets` still exists for a deliberate local render on a
+// workstation that has the real fonts. `npm run build` must stay pure -- it copies
+// committed artifacts and must produce byte-identical output on any machine, or
+// the service worker token below (derived from those bytes) is not reproducible
+// and no deploy can be verified by rebuilding locally.
+//
+// Guaranteeing the assets are present is now this build's job, because removing
+// the generators removed the thing that used to create them. A missing favicon
+// would otherwise ship as a silent 404 in every page head.
+const REQUIRED_ASSETS = [
+  'favicon.svg',
+  'favicon.ico',
+  'favicon-16.png',
+  'favicon-32.png',
+  'favicon-48.png',
+  'apple-touch-icon.png',
+  'og-image.png',
+  'manifest.json',
+  'icons/icon-192.png',
+  'icons/icon-192-maskable.png',
+  'icons/icon-512.png',
+  'icons/icon-512-maskable.png',
+];
+
+function assertBrandAssets() {
+  const missing = [];
+  const empty = [];
+  for (const rel of REQUIRED_ASSETS) {
+    const file = path.join(DIST, rel);
+    if (!fs.existsSync(file)) missing.push(rel);
+    else if (fs.statSync(file).size === 0) empty.push(rel);
+  }
+  if (missing.length || empty.length) {
+    const detail = [
+      missing.length ? `missing: ${missing.join(', ')}` : '',
+      empty.length ? `zero-byte: ${empty.join(', ')}` : '',
+    ].filter(Boolean).join(' | ');
+    throw new Error(
+      `[assets] brand artwork is not generated at build time, so it must be committed (${detail}). ` +
+      `Restore it from git, or run \`npm run gen:assets\` locally on a machine with Arial Black installed.`
+    );
+  }
+  console.log(`  verified ${REQUIRED_ASSETS.length} committed brand assets`);
 }
 
 function stampServiceWorker() {
@@ -1750,6 +1815,7 @@ function copyAssets() {
   copyDir(PUB_SRC, DIST);
   console.log('  copied public/');
 
+  assertBrandAssets();
   stampServiceWorker();
 
   const staleFiles = ['test.html'];
